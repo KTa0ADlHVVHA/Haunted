@@ -1,9 +1,21 @@
- 
 ~ start
 
-if GameState.hide_chase_active
-	The cup won't help you right now.
+if GameState.was_event_seen("water_cup_taken")
+	# TODO: Already collected dialogue.
 	=> END
+
+if GameState.was_event_seen("oven_seen")
+	PLUM: A cup of water! I can use this!
+
+	- Take the cup of water
+		$> GameState.add_item("Cup of Water")
+		$> GameState.mark_event_seen("water_cup_taken")
+		The cup of water was added to your items.
+		VINCENT: I suppose you can have it...
+		=> END
+
+	- Leave the cup of water
+		=> END
 
 else
 	PLUM: A cup of water. (Happy)
@@ -19,4 +31,3 @@ else
 
 	- Leave the cup of water
 		=> END
- 

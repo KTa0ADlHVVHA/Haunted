@@ -1,0 +1,4 @@
+~ start
+$> GameState.mark_event_seen("met_chess_boy")
+PLUM: 
+=> END

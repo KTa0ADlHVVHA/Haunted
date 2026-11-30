@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://lj5ewydauck2"
+path="res://.godot/imported/bag.dialogue-693089b2e51be3f19facbbf755456d20.tres"
+
+[deps]
+
+source_file="res://bag.dialogue"
+dest_files=["res://.godot/imported/bag.dialogue-693089b2e51be3f19facbbf755456d20.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://upb0ggfuw0h4"
+path="res://.godot/imported/jackinabox.dialogue-5f4c16886cb8f204b9e44c53bf528c43.tres"
+
+[deps]
+
+source_file="res://jackinabox.dialogue"
+dest_files=["res://.godot/imported/jackinabox.dialogue-5f4c16886cb8f204b9e44c53bf528c43.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://de1riglrufodq"
+path="res://.godot/imported/Weird chair.dialogue-527f21e04aa7791e571581aceff949ea.tres"
+
+[deps]
+
+source_file="res://Weird chair.dialogue"
+dest_files=["res://.godot/imported/Weird chair.dialogue-527f21e04aa7791e571581aceff949ea.tres"]
+
+[params]
+
+defaults=true

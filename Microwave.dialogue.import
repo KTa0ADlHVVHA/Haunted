@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://5ufaaa7gqovk"
+path="res://.godot/imported/Microwave.dialogue-971c4ce4e52eb1c9ae6f91ee894af7e4.tres"
+
+[deps]
+
+source_file="res://Microwave.dialogue"
+dest_files=["res://.godot/imported/Microwave.dialogue-971c4ce4e52eb1c9ae6f91ee894af7e4.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dh5qxnrfikyyr"
+path="res://.godot/imported/vincent drawing.dialogue-7ab923627e5d0c4f95f8f330fcf36cf1.tres"
+
+[deps]
+
+source_file="res://vincent drawing.dialogue"
+dest_files=["res://.godot/imported/vincent drawing.dialogue-7ab923627e5d0c4f95f8f330fcf36cf1.tres"]
+
+[params]
+
+defaults=true

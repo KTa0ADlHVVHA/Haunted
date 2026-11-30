@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://l1uk4ri6v6bf"
+path="res://.godot/imported/tea_party.dialogue-fe109503ee02cecbcfdb24e98c030949.tres"
+
+[deps]
+
+source_file="res://tea_party.dialogue"
+dest_files=["res://.godot/imported/tea_party.dialogue-fe109503ee02cecbcfdb24e98c030949.tres"]
+
+[params]
+
+defaults=true

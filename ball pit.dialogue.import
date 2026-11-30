@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://l0mk0w0cd3a8"
+path="res://.godot/imported/ball pit.dialogue-462f80317d2f28003445d863ae26915d.tres"
+
+[deps]
+
+source_file="res://ball pit.dialogue"
+dest_files=["res://.godot/imported/ball pit.dialogue-462f80317d2f28003445d863ae26915d.tres"]
+
+[params]
+
+defaults=true

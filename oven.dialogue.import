@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dj164r4pljoas"
+path="res://.godot/imported/oven.dialogue-4a262992ffc09180b08b40e210f36185.tres"
+
+[deps]
+
+source_file="res://oven.dialogue"
+dest_files=["res://.godot/imported/oven.dialogue-4a262992ffc09180b08b40e210f36185.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dpswt3gd6huwp"
+path="res://.godot/imported/toy box.dialogue-3bb38ccc04ea0a3f5494752cfce11522.tres"
+
+[deps]
+
+source_file="res://toy box.dialogue"
+dest_files=["res://.godot/imported/toy box.dialogue-3bb38ccc04ea0a3f5494752cfce11522.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://hipqygn072sm"
+path="res://.godot/imported/playroom.dialogue-e6c1ea4296db70f1854096e0198d7424.tres"
+
+[deps]
+
+source_file="res://playroom.dialogue"
+dest_files=["res://.godot/imported/playroom.dialogue-e6c1ea4296db70f1854096e0198d7424.tres"]
+
+[params]
+
+defaults=true

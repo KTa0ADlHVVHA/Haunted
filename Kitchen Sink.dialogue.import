@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cpcv47muul4s2"
+path="res://.godot/imported/Kitchen Sink.dialogue-2328c5896d332627bd15111d24f4ce51.tres"
+
+[deps]
+
+source_file="res://Kitchen Sink.dialogue"
+dest_files=["res://.godot/imported/Kitchen Sink.dialogue-2328c5896d332627bd15111d24f4ce51.tres"]
+
+[params]
+
+defaults=true

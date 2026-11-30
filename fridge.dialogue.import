@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://hw2whxrod0f6"
+path="res://.godot/imported/fridge.dialogue-d968c39b6da9f67f84b5f3fdc0f6d2bb.tres"
+
+[deps]
+
+source_file="res://fridge.dialogue"
+dest_files=["res://.godot/imported/fridge.dialogue-d968c39b6da9f67f84b5f3fdc0f6d2bb.tres"]
+
+[params]
+
+defaults=true

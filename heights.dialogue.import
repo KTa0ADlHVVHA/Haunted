@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bkmquof2ftfau"
+path="res://.godot/imported/heights.dialogue-52c7586444deddc43c3b43bccf49c800.tres"
+
+[deps]
+
+source_file="res://heights.dialogue"
+dest_files=["res://.godot/imported/heights.dialogue-52c7586444deddc43c3b43bccf49c800.tres"]
+
+[params]
+
+defaults=true

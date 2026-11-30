@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bfnfl0l2h773r"
+path="res://.godot/imported/chess.dialogue-296d363905762edb2ce652cc37ca2c56.tres"
+
+[deps]
+
+source_file="res://chess.dialogue"
+dest_files=["res://.godot/imported/chess.dialogue-296d363905762edb2ce652cc37ca2c56.tres"]
+
+[params]
+
+defaults=true

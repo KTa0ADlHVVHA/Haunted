@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c4jcy5v50nv8m"
+path="res://.godot/imported/alphabet blocks.dialogue-e2fad0e2e8f4c695f5db20c52292b33c.tres"
+
+[deps]
+
+source_file="res://alphabet blocks.dialogue"
+dest_files=["res://.godot/imported/alphabet blocks.dialogue-e2fad0e2e8f4c695f5db20c52292b33c.tres"]
+
+[params]
+
+defaults=true

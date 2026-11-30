@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://clmb0mtp1igd1"
+path="res://.godot/imported/Egg on table.dialogue-2dd6f129007d45a8c69b014ddb0800fa.tres"
+
+[deps]
+
+source_file="res://Egg on table.dialogue"
+dest_files=["res://.godot/imported/Egg on table.dialogue-2dd6f129007d45a8c69b014ddb0800fa.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cgp8vl4f1pf1a"
+path="res://.godot/imported/freezer.dialogue-01a7a3c9875c0a6c4b5c8b2e16942841.tres"
+
+[deps]
+
+source_file="res://freezer.dialogue"
+dest_files=["res://.godot/imported/freezer.dialogue-01a7a3c9875c0a6c4b5c8b2e16942841.tres"]
+
+[params]
+
+defaults=true
