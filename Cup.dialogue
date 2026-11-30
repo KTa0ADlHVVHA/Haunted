@@ -1,9 +1,6 @@
 ~ start
 
-if GameState.was_event_seen("water_cup_taken")
-	# TODO: Already collected dialogue.
-	=> END
-
+ 
 if GameState.was_event_seen("oven_seen")
 	PLUM: A cup of water! I can use this!
 

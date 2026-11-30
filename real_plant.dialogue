@@ -1,4 +1,4 @@
-```text
+
 ~ start
 
 if GameState.hide_chase_active
@@ -23,4 +23,3 @@ else
 	PLUM: It looks tastsy... (silly)
 	VINCENT: I'll get you something to eat later.
 	=> END
-```

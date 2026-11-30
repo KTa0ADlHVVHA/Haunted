@@ -1,7 +1,9 @@
 ~ start
  
-PLUM: TEST
-
+PLUM: ! (suprised)
+Whatever this thing is, it lundges at you.
+You can't move.
+It slowly begins eating your flesh.
 [scene=game_over]
 
 => END

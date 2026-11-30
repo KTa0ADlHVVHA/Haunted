@@ -17,5 +17,20 @@ PLUM: It's a closet. (neutral) [screen=P_Closet]
 			=> END
 
 - Try on some clothes
-	You try on some clothes. [screen=P_ClosetClothes] 
+	$> increment_choice("try_clothes")
+
+	match get_choice_count("try_clothes")
+		when 1
+			You try on some clothes. [screen=P_ClosetClothes]
+			=> END
+
+		when 2
+			You try on the same clothes again. [screen=P_ClosetClothes]
+			=> END
+
+		else
+			You only have 3 outfits. [screen=P_ClosetClothes]
+			=> END
+
+- Leave the closet alone
 	=> END

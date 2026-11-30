@@ -1,4 +1,18 @@
 ~ start
-PLUM: 
-VINCENT: 
-=> END
+
+The freezer seems to only close one way.
+
+- Enter it
+	PLUM: I'm going in!
+	The freezer closes behind you.
+	VINCENT: Plum? (worried)
+	You push on the door trying to open it.
+	VINCENT: Stay there! I'll get something to open it.
+	You sit down. It get's colder way faster than you'd expect.
+	Suddenly it gets a little warmer.
+	PLUM: I'm going to go to sleep.
+	[scene=game_over]
+	=> END
+
+- Don't enter it
+	=> END

@@ -1,7 +1,7 @@
 ~ start
 $> GameState.mark_event_seen("oven_seen")
 if GameState.was_event_seen("chess_piece_taken")
-	# TODO: Already collected dialogue.
+	It's empty.
 	=> END
 
 if not GameState.was_event_seen("oven_fire_out")
@@ -17,14 +17,14 @@ if not GameState.was_event_seen("oven_fire_out")
 		PLUM: ... (sad)
 		VINCENT: We can get that piece if you want... (happy)
 else
-	null
-	# TODO: Dialogue after extinguishing the fire.
+	The fire is out. 
 
 - Grab the piece
 	if not GameState.was_event_seen("oven_fire_out")
 		if GameState.has_item("Gloves")
 			It burns through your gloves.
-			# TODO: Death dialogue.
+			You shirt catch fire. 
+			Something about this fire is way stronger than normal.
 			[scene=game_over]
 			=> END
 		else
@@ -34,18 +34,19 @@ else
 		if GameState.has_item("Gloves")
 			$> GameState.add_item("Chess Piece")
 			$> GameState.mark_event_seen("chess_piece_taken")
-			# TODO: Successful collection dialogue.
+			PLUM: The queen is back! 
 			=> END
 		else
 			The piece burns your hands.
-			# TODO: Death dialogue.
+			You fall down because of the pain.
+			Somehow the chess piece has landed in your belly.
 			[scene=game_over]
 			=> END
 
 - Put out the fire [if GameState.has_item("Cup of Water") and not GameState.was_event_seen("oven_fire_out")]
 	$> GameState.remove_item("Cup of Water")
 	$> GameState.mark_event_seen("oven_fire_out")
-	# TODO: Extinguishing dialogue.
+	The chess piece has stopped burning, but it still looks too hot to handle. 
 	=> END
 
 - Do nothing

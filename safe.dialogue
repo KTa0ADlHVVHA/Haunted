@@ -14,9 +14,9 @@ else
 	VINCENT: Nope. (serious)
 	PLUM: And you know that because? (serious)
 	VINCENT: It's my job Plum. I know things. (angry)
-	VINCENT: And you're 10. You don't know things. (smug)
+	VINCENT: And you're 12. You don't know things. (smug)
 
-	- Enter '274' [if GameState.can_open_safe()]
+	- Enter '247' [if GameState.can_open_safe()]
 		PLUM: We finally get to see what's in it. (happy)
 		PLUM: What? A stool? (serious)
 		$> GameState.open_safe()
@@ -29,7 +29,7 @@ else
 		PLUM: It's not just 1's... it's like 5 in binary. (worried)
 		You enter the code '111'.
 		For a moment nothing happens.
-		And then... [screen=P_Dead] [scene=game_over]
+		And then... [scene=game_over]
 		=> END
 
 	- Do Nothing

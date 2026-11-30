@@ -172,7 +172,6 @@ size = Vector2(122, 45.5)
 [node name="False enterence" type="Node2D" unique_id=989828036]
 z_as_relative = false
 y_sort_enabled = true
-position = Vector2(-6.375, 32.205)
 script = ExtResource("1_v2hld")
 metadata/_edit_vertical_guides_ = [28.0]
 

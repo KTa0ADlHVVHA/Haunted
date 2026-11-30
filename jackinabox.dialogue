@@ -1,3 +1,26 @@
 ~ start
-PLUM: 
-=> END
+
+PLUM: Ooooh! I know what this is. (happy)
+
+- Wind it
+	$> increment_choice("wind_jack")
+
+	match get_choice_count("wind_jack")
+		when 1
+			Nothing happens.
+			=> END
+
+		when 2
+			Nothing happens.
+			=> END
+
+		else
+			Something pops up.
+			PLUM: Awa! (suprised)
+			PLUM: Cute I think... (scared)
+			'Jack' bites your head off.
+			[scene=game_over]
+			=> END
+
+- Do nothing
+	=> END

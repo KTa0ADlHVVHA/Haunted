@@ -1,3 +1,14 @@
 ~ start
-PLUM: 
-=> END
+
+PLUM: Oh my gosh! (suprised)
+PLUM: A ball pit!
+VINCENT: Don't jump in it!
+
+- Jump in it
+	You jump into the ball pit.
+	[scene=game_over]
+	=> END
+
+- Don't
+	PLUM: Okay... (sad)
+	=> END

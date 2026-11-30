@@ -1,8 +1,11 @@
-
 ~ start
 
+if GameState.was_event_seen("gloves_taken")
+	$> hide_node("Sprite2D")
+	$> hide_node("Sprite2D2")
+	=> END
 
-if GameState.was_event_seen("gloves_disinfected")
+elif GameState.was_event_seen("gloves_disinfected")
 	$> hide_node("Sprite2D")
 	$> show_node("Sprite2D2")
 

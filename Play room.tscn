@@ -30,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://cwpbfspc2yinh" path="res://Carpet.png" id="22_qv8c1"]
 [ext_resource type="Resource" uid="uid://c40ftvnaxg2km" path="res://outside to hall.dialogue" id="23_v4f3b"]
 [ext_resource type="Resource" uid="uid://c4jcy5v50nv8m" path="res://alphabet blocks.dialogue" id="23_xatak"]
+[ext_resource type="Resource" uid="uid://bfnfl0l2h773r" path="res://chess.dialogue" id="25_ry1i4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ffpr0"]
 texture = ExtResource("2_xxlin")
@@ -325,6 +326,7 @@ position = Vector2(16, 21)
 collision_layer = 513
 collision_mask = 513
 script = ExtResource("10_gilnx")
+dialogue_resource = ExtResource("25_ry1i4")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="chess" unique_id=229514116]

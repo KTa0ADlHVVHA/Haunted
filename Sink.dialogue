@@ -31,7 +31,11 @@ PLUM: It's a bit high for me to reach (thinking)
 				You take a nap.
 				[scene=game_over]
 				=> END
+			
+			- Leave it alone
+				PLUM: It's best if I don't touch it...
 
 		else
 			just a few webs...
 			=> END
+- Leave the sink alone

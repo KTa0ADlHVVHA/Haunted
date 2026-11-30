@@ -1,3 +1,10 @@
 ~ start
-PLUM: You can tell this bed is my dad’s because of how ugly it is. (smug)  [screen=P_Bed]
-=> END
+
+match interaction_count
+	when 1
+		PLUM: You can tell this bed is my dad’s because of how ugly it is. (smug) [screen=P_Bed]
+		=> END
+
+	else
+		PLUM: I don't want to look at this again. [screen=P_Bed]
+		=> END
