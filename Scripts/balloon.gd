@@ -1393,80 +1393,54 @@ func _update_portrait(
 ) -> void:
 
 	if character.is_empty():
-
 		portrait_sprite.hide()
-
 		return
 
+	var character_name: String = character.capitalize()
+	var emotion_name: String = emotion.capitalize()
 
-	var character_name: String = (
-		character.capitalize()
-	)
+	var portrait_path: String
+	var fallback_path: String
 
+	match character.strip_edges().to_lower():
+		"dys", "chess boy", "chessboy":
+			var base_path = "res://Art/Expressions/Chessboy/Dys/"
 
-	var emotion_name: String = (
-		emotion.capitalize()
-	)
+			match emotion.to_lower():
+				"happy":
+					portrait_path = base_path + "Happy.png"
+				"neutral":
+					portrait_path = base_path + "Neutral.png"
+				_:
+					portrait_path = base_path + emotion.to_lower() + ".png"
 
+			fallback_path = base_path + "Neutral.png"
 
-	var base_path: String = (
-		"res://Art/Expressions/%s/"
-		% character_name
-	)
+		_:
+			var base_path = "res://Art/Expressions/%s/" % character_name.to_upper()
 
+			portrait_path = "%s%s_%s.png" % [
+				base_path,
+				character_name,
+				emotion_name
+			]
 
-	var portrait_path: String = (
-		"%s%s_%s.png"
-		% [
-			base_path,
-			character_name,
-			emotion_name
-		]
-	)
+			fallback_path = "%s%s_Neutral.png" % [
+				base_path,
+				character_name
+			]
 
+	if ResourceLoader.exists(portrait_path):
+		portrait_sprite.texture = load(portrait_path)
 
-	var fallback_path: String = (
-		"%s%s_Neutral.png"
-		% [
-			base_path,
-			character_name
-		]
-	)
-
-
-	if ResourceLoader.exists(
-		portrait_path
-	):
-
-		portrait_sprite.texture = load(
-			portrait_path
-		)
-
-
-	elif ResourceLoader.exists(
-		fallback_path
-	):
-
-		portrait_sprite.texture = load(
-			fallback_path
-		)
-
+	elif ResourceLoader.exists(fallback_path):
+		portrait_sprite.texture = load(fallback_path)
 
 	else:
-
 		portrait_sprite.texture = null
+		push_warning("Missing portrait: " + portrait_path)
 
-
-	if portrait_sprite.texture != null:
-
-		portrait_sprite.show()
-
-
-	else:
-
-		portrait_sprite.hide()
-
-
+	portrait_sprite.visible = portrait_sprite.texture != null
 # ============================================================
 # SCREEN IMAGE
 # ============================================================

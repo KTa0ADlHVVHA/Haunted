@@ -1,0 +1,17 @@
+~ start
+
+PLUM: It's a map of... I can't tell... (thinking)
+
+if PlayerLocation.is_vpn
+	ROSIE: I can't tell. It seems like they're using a VPN.
+	PLUM: What's a VPN? (embarassed)
+	ROSIE: Don't worry.
+	=> END
+
+elif PlayerLocation.location_found
+	ROSIE: It's {{PlayerLocation.country}}. You can always ask someone else how it feels living in {{PlayerLocation.country}}
+	=> END
+
+else
+	ROSIE: Your guess is as good as mine.
+	=> END

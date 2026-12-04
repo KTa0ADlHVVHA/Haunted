@@ -1,68 +1,62 @@
 extends CanvasModulate
 
-
-# ============================================================
-# SETTINGS
-# ============================================================
-
-@export var chase_darkness: Color = Color("#282828")
-
+@export var chase_darkness: Color = Color("#151515")
 @export var transition_speed: float = 5.0
 
-
-# ============================================================
-# STATE
-# ============================================================
-
-@onready var flashlight: PointLight2D = (
-	get_parent().get_node_or_null("Plum/Flashlight") as PointLight2D
-)
-
 var normal_colour: Color
-var flashlight_was_enabled: bool = true
+var normal_visibility: bool
 var was_chasing: bool = false
+var light_states: Dictionary = {}
 
-
-# ============================================================
-# READY
-# ============================================================
 
 func _ready() -> void:
 	normal_colour = color
+	normal_visibility = visible
 
+	if GameState.hide_chase_active:
+		blackout()
 
-# ============================================================
-# LIGHTING
-# ============================================================
 
 func _process(delta: float) -> void:
+	var chasing = GameState.hide_chase_active
 
-	var chasing: bool = GameState.hide_chase_active
-
-	# Chase just started.
 	if chasing and not was_chasing:
+		blackout()
 
-		normal_colour = color
-
-		if flashlight != null:
-			flashlight_was_enabled = flashlight.enabled
-			flashlight.enabled = false
-
-	# Chase just ended.
 	elif not chasing and was_chasing:
-
-		if flashlight != null:
-			flashlight.enabled = flashlight_was_enabled
-
-	was_chasing = chasing
-
-	# Gradually change the room's darkness.
-	var target_colour: Color = normal_colour
+		restore_lights()
 
 	if chasing:
-		target_colour = chase_darkness
+		color = chase_darkness
+	else:
+		color = color.lerp(
+			normal_colour,
+			clampf(delta * transition_speed, 0.0, 1.0)
+		)
 
-	color = color.lerp(
-		target_colour,
-		clampf(delta * transition_speed, 0.0, 1.0)
+
+func blackout() -> void:
+	was_chasing = true
+	visible = true
+	color = chase_darkness
+
+	light_states.clear()
+
+	var lights = get_parent().find_children(
+		"*", "Light2D", true, false
 	)
+
+	for light in lights:
+		light_states[light] = light.enabled
+		light.enabled = false
+
+
+func restore_lights() -> void:
+	was_chasing = false
+	visible = normal_visibility
+
+	for light in light_states:
+		if is_instance_valid(light):
+			light.enabled = light_states[light]
+
+	light_states.clear()

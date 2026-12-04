@@ -483,3 +483,10 @@ func _debug_freeze() -> void:
 		print("====================")
 		print(state)
 		print("====================")
+		
+func start_bedroom_chase() -> void:
+	start_hide_chase(
+		15.0,
+		"res://bedroom_chase_death.dialogue",
+		"start"
+	)

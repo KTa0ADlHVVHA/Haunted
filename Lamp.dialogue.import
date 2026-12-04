@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://1qvqt3ppc32o"
+path="res://.godot/imported/Lamp.dialogue-abd7459ef24533b60cbb140667eabc8e.tres"
+
+[deps]
+
+source_file="res://Lamp.dialogue"
+dest_files=["res://.godot/imported/Lamp.dialogue-abd7459ef24533b60cbb140667eabc8e.tres"]
+
+[params]
+
+defaults=true

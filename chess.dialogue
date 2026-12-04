@@ -1,4 +1,53 @@
 ~ start
-$> GameState.mark_event_seen("met_chess_boy")
-PLUM: 
+
+if GameState.was_event_seen("chess_puzzle_completed")
+	$> show_node("Sprite2D2")
+	$> hide_node("ChessBoy")
+	PLUM: I hope he's fine now... I was starting to like him.
+	=> END
+
+if not GameState.was_event_seen("met_chess_boy")
+	$> GameState.mark_event_seen("met_chess_boy")
+	Chess Boy: Can you help me? (worried)
+	PLUM: Hi! We can help. (happy)
+	VINCENT: Who are you talking to? (worried)
+	PLUM: Shush!
+	Dys: I'm Dys, I used to play chess all the time with the owner of this house. (neutral)
+	PLUM: What was the owner like. (thinking)
+	Dys: I don't remeber... After I was killed I lost a lot of my memory... (sad)
+	Dys: Before he killed me he stole my queen so I wasn't able to checkmate him. (sad)
+	PLUM: Ew chess. Boy things.
+	PLUM: Sorry... (Sad)
+	Dys: If you can find the piece I'll give you the key to the bedroom. (neutral)
+
+else
+	if not GameState.has_item("Chess Piece")
+		Dys: Chess piece... Remember (worried)
+
+if GameState.has_item("Chess Piece")
+	Dys: I'd like you to do it... (happy)
+
+	- Checkmate the game for him
+		$> show_node("Sprite2D2")
+		Dys: Thank you! (happy)
+		PLUM: It was nothing.
+		$> GameState.remove_item("Chess Piece")
+		$> GameState.add_item("Bedroom Key")
+		$> GameState.mark_event_seen("chess_puzzle_completed")
+		$> hide_node("ChessBoy")
+		Bedroom Key was added to your items.
+		VINCENT: Where did you get that?
+		PLUM: I told you! (silly)
+		=> END
+
+	- Stalemate the game
+		Dys: No no no no no! (worried)
+		Dys: After all this time... (angry)
+		Before you can even react the boy chokes you.
+		[scene=game_over]
+		=> END
+
+	- Do nothing
+		=> END
+
 => END

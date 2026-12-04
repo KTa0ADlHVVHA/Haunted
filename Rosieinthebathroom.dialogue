@@ -1,0 +1,3 @@
+~ start
+$> GameState.complete_hide_chase("bedroom_chase_survived")
+=> END

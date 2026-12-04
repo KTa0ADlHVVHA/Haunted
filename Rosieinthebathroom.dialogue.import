@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bpvlflusl842x"
+path="res://.godot/imported/Rosieinthebathroom.dialogue-2adb4f61bd225cbb3cbd43685fb655cc.tres"
+
+[deps]
+
+source_file="res://Rosieinthebathroom.dialogue"
+dest_files=["res://.godot/imported/Rosieinthebathroom.dialogue-2adb4f61bd225cbb3cbd43685fb655cc.tres"]
+
+[params]
+
+defaults=true

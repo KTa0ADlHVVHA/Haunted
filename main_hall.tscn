@@ -54,6 +54,9 @@
 [ext_resource type="Resource" uid="uid://lj5ewydauck2" path="res://bag.dialogue" id="46_w46eg"]
 [ext_resource type="Resource" uid="uid://hipqygn072sm" path="res://playroom.dialogue" id="52_vvesj"]
 [ext_resource type="Resource" uid="uid://cgp8vl4f1pf1a" path="res://freezer.dialogue" id="53_2mjmy"]
+[ext_resource type="Texture2D" uid="uid://bwrlulxgsrr46" path="res://Map.png" id="55_2mjmy"]
+[ext_resource type="Resource" uid="uid://c46xqxnipd0eg" path="res://Map.dialogue" id="55_efgae"]
+[ext_resource type="Resource" uid="uid://cjte1bchv087" path="res://bedroom.dialogue" id="57_850rg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wsse3"]
 texture = ExtResource("2_tncnc")
@@ -207,6 +210,9 @@ size = Vector2(27, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hj1kk"]
 size = Vector2(5.25, 32.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_850rg"]
+size = Vector2(26, 25.02)
 
 [node name="Main hall" type="Node2D" unique_id=777225086]
 y_sort_enabled = true
@@ -442,14 +448,6 @@ position = Vector2(-404, 42.775)
 texture = ExtResource("10_msrrb")
 centered = false
 offset = Vector2(3.275, 4.05)
-
-[node name="Door3" type="Sprite2D" parent="." unique_id=1871850365]
-z_index = -1
-position = Vector2(-127, 72)
-texture = ExtResource("11_msrrb")
-offset = Vector2(0, -24.04)
-hframes = 8
-frame = 2
 
 [node name="Bathroom" type="StaticBody2D" parent="." unique_id=93730673]
 position = Vector2(129, 31)
@@ -699,6 +697,7 @@ position = Vector2(-6.625, -8.25)
 shape = SubResource("RectangleShape2D_hj1kk")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1875098612]
+visible = false
 color = Color(0.2509804, 0.2509804, 0.2509804, 1)
 
 [node name="Play Room" type="StaticBody2D" parent="." unique_id=146841302]
@@ -712,3 +711,44 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Play Room" unique_id=32725933]
 position = Vector2(9.25, 0.5)
 shape = SubResource("RectangleShape2D_bfgux")
+
+[node name="Map" type="StaticBody2D" parent="." unique_id=888334704]
+z_index = -1
+position = Vector2(307, 38)
+collision_layer = 513
+collision_mask = 513
+script = ExtResource("12_1fnan")
+dialogue_resource = ExtResource("55_efgae")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Map" unique_id=1506214778]
+texture_filter = 1
+texture = ExtResource("55_2mjmy")
+offset = Vector2(0, -3.365)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Map" unique_id=150764301]
+light_mask = 512
+visibility_layer = 512
+position = Vector2(-3, 0.48999786)
+shape = SubResource("RectangleShape2D_850rg")
+one_way_collision = true
+one_way_collision_margin = 0.0
+
+[node name="Bedroom" type="StaticBody2D" parent="." unique_id=1265248931]
+position = Vector2(-128, 72)
+collision_layer = 513
+collision_mask = 513
+script = ExtResource("12_1fnan")
+dialogue_resource = ExtResource("57_850rg")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bedroom" unique_id=1077246265]
+position = Vector2(0.375, -16.25)
+shape = SubResource("RectangleShape2D_5waf1")
+
+[node name="Door" type="Sprite2D" parent="Bedroom" unique_id=971855813]
+z_index = -1
+texture = ExtResource("11_msrrb")
+offset = Vector2(0, -24.04)
+hframes = 8
+frame = 2

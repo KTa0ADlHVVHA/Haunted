@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c1mwtjl63kbwo"
+path="res://.godot/imported/Underbed.dialogue-e754905c51974ebc6a9910757c887e16.tres"
+
+[deps]
+
+source_file="res://Underbed.dialogue"
+dest_files=["res://.godot/imported/Underbed.dialogue-e754905c51974ebc6a9910757c887e16.tres"]
+
+[params]
+
+defaults=true

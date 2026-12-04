@@ -1,0 +1,23 @@
+~ start
+
+if GameState.hide_chase_active
+	=> END
+
+if GameState.was_event_seen("bedroom_chase_survived")
+	=> END
+
+PLUM: It's a diary!
+
+- Read it
+	PLUM: It's Rosie's... (worried)
+	VINCENT: ... (worried)
+	PLUM: 'Dad says I'm too old to sleep with my lights on.'
+	PLUM: 'I don't think being older makes the dark any less scary.'
+	$> GameState.start_bedroom_chase()
+	=> END
+
+- Don't
+	PLUM: I wouldn't want someone to read my diary.
+	=> END
+
+=> END

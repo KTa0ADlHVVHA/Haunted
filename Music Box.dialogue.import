@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bfekhlyd8ddm3"
+path="res://.godot/imported/Music Box.dialogue-3135727a762929dda99b2ca2ee45df74.tres"
+
+[deps]
+
+source_file="res://Music Box.dialogue"
+dest_files=["res://.godot/imported/Music Box.dialogue-3135727a762929dda99b2ca2ee45df74.tres"]
+
+[params]
+
+defaults=true

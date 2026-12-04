@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cjte1bchv087"
+path="res://.godot/imported/bedroom.dialogue-02acb6b4cb42fc3bcb9d305ef96b5827.tres"
+
+[deps]
+
+source_file="res://bedroom.dialogue"
+dest_files=["res://.godot/imported/bedroom.dialogue-02acb6b4cb42fc3bcb9d305ef96b5827.tres"]
+
+[params]
+
+defaults=true

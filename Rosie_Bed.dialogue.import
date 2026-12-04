@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dtwiryoaxr0e4"
+path="res://.godot/imported/Rosie_Bed.dialogue-bfed459f0dffa7e6066b1c5273a24c2b.tres"
+
+[deps]
+
+source_file="res://Rosie_Bed.dialogue"
+dest_files=["res://.godot/imported/Rosie_Bed.dialogue-bfed459f0dffa7e6066b1c5273a24c2b.tres"]
+
+[params]
+
+defaults=true
