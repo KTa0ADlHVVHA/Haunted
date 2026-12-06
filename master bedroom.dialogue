@@ -1,0 +1,26 @@
+~ start
+
+PLUM: What's in this room? (thinking)
+VINCENT: What room?
+PLUM: This one.
+VINCENT: That's a wall... (worried)
+PLUM: No it isn't!
+
+- Try to open it
+	PLUM: It's locked...
+	PLUM: I promise something's there.
+	VINCENT: I believe you... Let's ignore it for now.
+
+	- Force yourself through it
+		You run straight through the door.
+		PLUM: Told you there was.
+		[scene=game_over]
+		=> END
+
+	- Leave it alone
+		=> END
+
+- Leave it alone
+	=> END
+
+=> END

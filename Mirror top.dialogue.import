@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b6pj1mfgdkwst"
+path="res://.godot/imported/Mirror top.dialogue-f17b8ed2177af8297fe17de1830bd0d7.tres"
+
+[deps]
+
+source_file="res://Mirror top.dialogue"
+dest_files=["res://.godot/imported/Mirror top.dialogue-f17b8ed2177af8297fe17de1830bd0d7.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://q82oj3ota4am"
+path="res://.godot/imported/master bedroom.dialogue-43501d6ef20e31ade3a146511259fe6d.tres"
+
+[deps]
+
+source_file="res://master bedroom.dialogue"
+dest_files=["res://.godot/imported/master bedroom.dialogue-43501d6ef20e31ade3a146511259fe6d.tres"]
+
+[params]
+
+defaults=true

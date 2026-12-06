@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ckc2dfpfope85"
+path="res://.godot/imported/bathtub 2dialogue.dialogue-957ced29aec9931a537cb45d8748a13f.tres"
+
+[deps]
+
+source_file="res://bathtub 2dialogue.dialogue"
+dest_files=["res://.godot/imported/bathtub 2dialogue.dialogue-957ced29aec9931a537cb45d8748a13f.tres"]
+
+[params]
+
+defaults=true

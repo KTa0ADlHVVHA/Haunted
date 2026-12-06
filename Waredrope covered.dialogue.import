@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cav3h0e35rdeq"
+path="res://.godot/imported/Waredrope covered.dialogue-6c10784cb4eb94050bcd195b63c4cc1e.tres"
+
+[deps]
+
+source_file="res://Waredrope covered.dialogue"
+dest_files=["res://.godot/imported/Waredrope covered.dialogue-6c10784cb4eb94050bcd195b63c4cc1e.tres"]
+
+[params]
+
+defaults=true

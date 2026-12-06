@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://djlgpswpcw5qg"
+path="res://.godot/imported/guest room.dialogue-0018fbdfd677e89fd9e4b8c2f5bd49e4.tres"
+
+[deps]
+
+source_file="res://guest room.dialogue"
+dest_files=["res://.godot/imported/guest room.dialogue-0018fbdfd677e89fd9e4b8c2f5bd49e4.tres"]
+
+[params]
+
+defaults=true

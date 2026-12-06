@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bjb0evuoh7jy8"
+path="res://.godot/imported/church door.dialogue-fe6b1697c18486bf71a0fe8f1feecbb5.tres"
+
+[deps]
+
+source_file="res://church door.dialogue"
+dest_files=["res://.godot/imported/church door.dialogue-fe6b1697c18486bf71a0fe8f1feecbb5.tres"]
+
+[params]
+
+defaults=true

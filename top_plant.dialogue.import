@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://ujl6cpp6sfxg"
+path="res://.godot/imported/top_plant.dialogue-e871c5ce98e39b488c5c7a28ce9d9754.tres"
+
+[deps]
+
+source_file="res://top_plant.dialogue"
+dest_files=["res://.godot/imported/top_plant.dialogue-e871c5ce98e39b488c5c7a28ce9d9754.tres"]
+
+[params]
+
+defaults=true

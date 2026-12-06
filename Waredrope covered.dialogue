@@ -1,0 +1,31 @@
+~ start
+
+PLUM: Why are they covering the wardrobe...? (thinking)
+VINCENT: People do that sometimes to stop it from getting dusty.
+
+- Remove the cover
+	$> increment_choice("pull_cover")
+
+	match get_choice_count("pull_cover")
+		when 1
+			You pull the cover.
+			Nothing happens.
+			=> END
+
+		when 2
+			You try to pull the cover again.
+			Almost nothing happens.
+			=> END
+
+		else
+			You pull the cover!
+			PLUM: Wa! (suprised)
+			The cover completely blocks your vision.
+			You try your best to pull it off, but...
+			[scene=game_over]
+			=> END
+
+- Leave it alone
+	=> END
+
+=> END

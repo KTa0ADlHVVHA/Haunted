@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://xn1l1s7wii8c"
+path="res://.godot/imported/Wall light.dialogue-99e2cde9bf569ebe23e3c785743bb136.tres"
+
+[deps]
+
+source_file="res://Wall light.dialogue"
+dest_files=["res://.godot/imported/Wall light.dialogue-99e2cde9bf569ebe23e3c785743bb136.tres"]
+
+[params]
+
+defaults=true

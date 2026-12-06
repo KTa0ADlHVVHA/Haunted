@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://mnqf1btj3xt0"
+path="res://.godot/imported/grandfather clock 2.dialogue-26d908c3855d70d2fbfd1af90aede47b.tres"
+
+[deps]
+
+source_file="res://grandfather clock 2.dialogue"
+dest_files=["res://.godot/imported/grandfather clock 2.dialogue-26d908c3855d70d2fbfd1af90aede47b.tres"]
+
+[params]
+
+defaults=true

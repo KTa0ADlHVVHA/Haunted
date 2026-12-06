@@ -1,9 +1,13 @@
 ~ start
+
+$> GameState.remember_apartment_clock()
+
 match interaction_count
-	when 1:
+	when 1
 		PLUM: I can't read this. (sad) [screen=P_Clock]
-		VINCENT: It's [time] (happy)
+		VINCENT: It's {{GameState.apartment_clock_time}}. (happy)
 
 	else
-		PLUM: It's [time] [screen=P_Clock]
+		PLUM: It's {{GameState.apartment_clock_time}}. [screen=P_Clock]
+
 => END

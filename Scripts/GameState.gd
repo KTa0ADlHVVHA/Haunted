@@ -8,6 +8,7 @@ var in_dialogue: bool = false
 var has_vincent: bool = false
 var total_playtime: float = 0.0
 var in_game: bool = true
+var apartment_clock_time: String = ""
 var windows_username: String = OS.get_environment("USERNAME")
 # ============================================================
 # HIDE / CHASE EVENT
@@ -185,6 +186,7 @@ func get_remembered_room_position(scene_path: String) -> Dictionary:
 
 # New game / reset
 func reset_story_state() -> void:
+	apartment_clock_time = ""
 	has_vincent = false
 	has_flower = false
 	flower_taken = false
@@ -490,3 +492,13 @@ func start_bedroom_chase() -> void:
 		"res://bedroom_chase_death.dialogue",
 		"start"
 	)
+func remember_apartment_clock() -> void:
+	if apartment_clock_time.is_empty():
+		var now = Time.get_datetime_dict_from_system()
+
+		apartment_clock_time = "%02d:%02d" % [
+			now["hour"],
+			now["minute"]
+		]
+
+	mark_event_seen("apartment_clock_seen")

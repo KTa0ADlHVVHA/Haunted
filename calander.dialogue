@@ -1,0 +1,15 @@
+~ start
+PLUM: It's a calender! 
+PLUM: January 11th! That's today! My birthday! (Happy)
+VINCENT: Maybe Rosie set it.
+- Turn the page
+	PLUM: Huh? (thinking)
+	PLUM: It's the same day...
+	- Turn it again
+	VINCENT: Let me try.
+	VINCENT: ...
+	PLUM: See! (Happy)
+	VINCENT: Strange... (worried)
+	- Leave it alone
+- Leave it alone
+=> END

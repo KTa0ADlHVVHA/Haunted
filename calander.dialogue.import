@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cx2sguio2674d"
+path="res://.godot/imported/calander.dialogue-1e5ace55c11169c18ef6deeab913112f.tres"
+
+[deps]
+
+source_file="res://calander.dialogue"
+dest_files=["res://.godot/imported/calander.dialogue-1e5ace55c11169c18ef6deeab913112f.tres"]
+
+[params]
+
+defaults=true

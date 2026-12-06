@@ -21,7 +21,7 @@ func _get_slot_path(slot: int) -> String:
 func save_game(slot: int, data: Dictionary) -> bool:
 	current_slot = slot
 	var data_to_save: Dictionary = data.duplicate(true)
-
+	data_to_save["apartment_clock_time"] = GameState.apartment_clock_time
 	# Existing global state
 	data_to_save["playtime"] = GameState.total_playtime
 	data_to_save["has_vincent"] = GameState.has_vincent
@@ -75,7 +75,7 @@ func load_game(slot: int) -> bool:
 	var data: Dictionary = get_slot_data(slot)
 	if data.is_empty():
 		return false
-
+	GameState.apartment_clock_time = str(data.get("apartment_clock_time", ""))
 	var scene_path: String = str(data.get("scene_path", ""))
 	if scene_path.is_empty():
 		push_warning("Save slot %d has no scene_path." % slot)

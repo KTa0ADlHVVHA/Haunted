@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bdrc7q286wngx"
+path="res://.godot/imported/infinite hallway.dialogue-233ef586c0578e311d6c9b3fc31710bc.tres"
+
+[deps]
+
+source_file="res://infinite hallway.dialogue"
+dest_files=["res://.godot/imported/infinite hallway.dialogue-233ef586c0578e311d6c9b3fc31710bc.tres"]
+
+[params]
+
+defaults=true

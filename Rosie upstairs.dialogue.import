@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dj7a157uxippi"
+path="res://.godot/imported/Rosie upstairs.dialogue-569937f414357ecc34e8a7c738b744cc.tres"
+
+[deps]
+
+source_file="res://Rosie upstairs.dialogue"
+dest_files=["res://.godot/imported/Rosie upstairs.dialogue-569937f414357ecc34e8a7c738b744cc.tres"]
+
+[params]
+
+defaults=true

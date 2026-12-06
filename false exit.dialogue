@@ -1,0 +1,15 @@
+~ start
+
+VINCENT: It's a massive room that says 'Exit' on it...
+PLUM: Aren't we on the second floor? (thinking)
+
+- Open the door
+	You walk through the door.
+	You're back in the hallway.
+	VINCENT: ... Weird.
+	=> END
+
+- Don't
+	=> END
+
+=> END

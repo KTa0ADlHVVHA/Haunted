@@ -1,0 +1,15 @@
+~ start
+
+PLUM: Oh my gosh! A light on the wall! That's so cool. (happy)
+
+- Stare at it
+	You stare at the light...
+	PLUM: I felt like my HP was cured. (happy)
+	VINCENT: HP? (thinking)
+	PLUM: You know... Healing pain...
+	=> END
+
+- Do nothing
+	=> END
+
+=> END

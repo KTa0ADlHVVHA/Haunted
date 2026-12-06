@@ -1,0 +1,32 @@
+~ start
+
+if GameState.was_event_seen("apartment_clock_seen")
+	PLUM: It's {{GameState.apartment_clock_time}}. (thinking)
+	VINCENT: Same time we left home...
+else
+	PLUM: What time is it! (thinking)
+	VINCENT: It's the same time as when we left home...
+
+PLUM: We're really fast. (silly)
+
+- Adjust the clock
+	You change the time on the clock.
+	The hands return to their original place.
+	PLUM: Cool...
+
+	- Try again
+		You move the hand a bit too hard...
+		It breaks...
+		PLUM: ...?
+		You're unable to move. You can't look around you.
+		It seems that clock was connected to time itself.
+		[scene=game_over]
+		=> END
+
+	- Don't
+		=> END
+
+- Don't
+	=> END
+
+=> END
