@@ -36,6 +36,33 @@
 [ext_resource type="Resource" uid="uid://bdrc7q286wngx" path="res://infinite hallway.dialogue" id="33_25agv"]
 [ext_resource type="Resource" uid="uid://bepy7bdudt3i4" path="res://false exit.dialogue" id="33_48xgy"]
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lu8ff"]
+texture = ExtResource("2_edxjs")
+0:1/0 = 0
+0:1/0/y_sort_origin = 1
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0 = 0
+0:0/0/z_index = 1
+0:0/0/y_sort_origin = 8
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_orrhl"]
+texture = ExtResource("7_3voqa")
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_my1uy"]
+texture = ExtResource("8_5v8n0")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ubwji"]
+physics_layer_0/collision_layer = 1
+sources/2 = SubResource("TileSetAtlasSource_orrhl")
+sources/3 = SubResource("TileSetAtlasSource_my1uy")
+sources/0 = SubResource("TileSetAtlasSource_lu8ff")
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_25agv"]
 texture = ExtResource("2_edxjs")
 0:1/0 = 0
@@ -96,33 +123,6 @@ physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_b2kpv")
 sources/2 = SubResource("TileSetAtlasSource_2bw4w")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lu8ff"]
-texture = ExtResource("2_edxjs")
-0:1/0 = 0
-0:1/0/y_sort_origin = 1
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-0:0/0 = 0
-0:0/0/z_index = 1
-0:0/0/y_sort_origin = 8
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_orrhl"]
-texture = ExtResource("7_3voqa")
-0:0/0 = 0
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_my1uy"]
-texture = ExtResource("8_5v8n0")
-0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_ubwji"]
-physics_layer_0/collision_layer = 1
-sources/2 = SubResource("TileSetAtlasSource_orrhl")
-sources/3 = SubResource("TileSetAtlasSource_my1uy")
-sources/0 = SubResource("TileSetAtlasSource_lu8ff")
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5p3hd"]
 size = Vector2(19.25, 16.499998)
 
@@ -166,6 +166,14 @@ friction = 1399.41
 [node name="Background stuff" type="Node2D" parent="." unique_id=1322586548]
 y_sort_enabled = true
 
+[node name="Layer3" type="TileMapLayer" parent="Background stuff" unique_id=453494876]
+z_index = -2
+y_sort_enabled = true
+texture_filter = 1
+use_parent_material = true
+tile_map_data = PackedByteArray("AAD5//7/AAAAAAEAAAD6//7/AAAAAAEAAAD7//7/AAAAAAEAAAD8////AAAAAAEAAAD9////AAAAAAEAAAD+//7/AAAAAAEAAAD///7/AAAAAAEAAAAAAP7/AAAAAAEAAAABAP//AAAAAAEAAAACAP//AAAAAAEAAAADAP//AAAAAAEAAAAEAP7/AAAAAAEAAAAFAP7/AAAAAAEAAAAGAP7/AAAAAAEAAAAHAP//AAAAAAEAAAD2/wAAAAAAAAEAAAD3/wAAAAAAAAEAAAD4/wAAAAAAAAEAAAD5//z/AAAAAAAAAAD5//3/AAAAAAAAAAD6//z/AAAAAAAAAAD6//3/AAAAAAAAAAD7//z/AAAAAAAAAAD7//3/AAAAAAAAAAD8//3/AAAAAAAAAAD8//7/AAAAAAAAAAD9//3/AAAAAAAAAAD9//7/AAAAAAAAAAD+//z/AAAAAAAAAAD+//3/AAAAAAAAAAD///z/AAAAAAAAAAD///3/AAAAAAAAAAAAAPz/AAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAABAP7/AAAAAAAAAAACAP3/AAAAAAAAAAACAP7/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAAEAPz/AAAAAAAAAAAEAP3/AAAAAAAAAAAFAPz/AAAAAAAAAAAFAP3/AAAAAAAAAAAGAPz/AAAAAAAAAAAGAP3/AAAAAAAAAAAHAP7/AAAAAAAAAAAHAP3/AAAAAAAAAAD2//7/AAAAAAAAAAD2////AAAAAAAAAAD3//7/AAAAAAAAAAD3////AAAAAAAAAAD4//7/AAAAAAAAAAD4////AAAAAAAAAAAKAAMAAAAAAAEAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAD2/wMAAAAAAAAAAAD2/wQAAAAAAAAAAAD3/wMAAAAAAAAAAAD3/wQAAAAAAAAAAAD4/wMAAAAAAAAAAAD4/wQAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD6/wYAAAAAAAAAAAD6/wcAAAAAAAAAAAD7/wgAAAAAAAAAAAD7/wkAAAAAAAAAAAD9/wgAAAAAAAAAAAD9/wkAAAAAAAAAAAD+/wgAAAAAAAAAAAD+/wkAAAAAAAAAAAD//wYAAAAAAAAAAAD//wcAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAUAAwAAAAAAAAA=")
+tile_set = SubResource("TileSet_ubwji")
+
 [node name="Layer0" type="TileMapLayer" parent="Background stuff" unique_id=1954648045]
 z_index = -1
 y_sort_enabled = true
@@ -196,16 +204,7 @@ scale = Vector2(3.1718748, 3.8483868)
 texture = ExtResource("9_1epg1")
 metadata/_edit_lock_ = true
 
-[node name="Layer3" type="TileMapLayer" parent="Background stuff" unique_id=453494876]
-z_index = -2
-y_sort_enabled = true
-texture_filter = 1
-use_parent_material = true
-tile_map_data = PackedByteArray("AAD5//7/AAAAAAEAAAD6//7/AAAAAAEAAAD7//7/AAAAAAEAAAD8////AAAAAAEAAAD9////AAAAAAEAAAD+//7/AAAAAAEAAAD///7/AAAAAAEAAAAAAP7/AAAAAAEAAAABAP//AAAAAAEAAAACAP//AAAAAAEAAAADAP//AAAAAAEAAAAEAP7/AAAAAAEAAAAFAP7/AAAAAAEAAAAGAP7/AAAAAAEAAAAHAP//AAAAAAEAAAD2/wAAAAAAAAEAAAD3/wAAAAAAAAEAAAD4/wAAAAAAAAEAAAD5//z/AAAAAAAAAAD5//3/AAAAAAAAAAD6//z/AAAAAAAAAAD6//3/AAAAAAAAAAD7//z/AAAAAAAAAAD7//3/AAAAAAAAAAD8//3/AAAAAAAAAAD8//7/AAAAAAAAAAD9//3/AAAAAAAAAAD9//7/AAAAAAAAAAD+//z/AAAAAAAAAAD+//3/AAAAAAAAAAD///z/AAAAAAAAAAD///3/AAAAAAAAAAAAAPz/AAAAAAAAAAAAAP3/AAAAAAAAAAABAP3/AAAAAAAAAAABAP7/AAAAAAAAAAACAP3/AAAAAAAAAAACAP7/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAAEAPz/AAAAAAAAAAAEAP3/AAAAAAAAAAAFAPz/AAAAAAAAAAAFAP3/AAAAAAAAAAAGAPz/AAAAAAAAAAAGAP3/AAAAAAAAAAAHAP7/AAAAAAAAAAAHAP3/AAAAAAAAAAD2//7/AAAAAAAAAAD2////AAAAAAAAAAD3//7/AAAAAAAAAAD3////AAAAAAAAAAD4//7/AAAAAAAAAAD4////AAAAAAAAAAAKAAMAAAAAAAEAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAD2/wMAAAAAAAAAAAD2/wQAAAAAAAAAAAD3/wMAAAAAAAAAAAD3/wQAAAAAAAAAAAD4/wMAAAAAAAAAAAD4/wQAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD6/wYAAAAAAAAAAAD6/wcAAAAAAAAAAAD7/wgAAAAAAAAAAAD7/wkAAAAAAAAAAAD9/wgAAAAAAAAAAAD9/wkAAAAAAAAAAAD+/wgAAAAAAAAAAAD+/wkAAAAAAAAAAAD//wYAAAAAAAAAAAD//wcAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAUAAwAAAAAAAAA=")
-tile_set = SubResource("TileSet_ubwji")
-
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=427284335]
-visible = false
 color = Color(0.18717611, 0.18717614, 0.18717608, 1)
 
 [node name="Carpet" type="Sprite2D" parent="." unique_id=371110559]
@@ -302,7 +301,6 @@ hframes = 8
 frame = 2
 
 [node name="Master bedroom" type="StaticBody2D" parent="." unique_id=1971060077]
-visible = false
 position = Vector2(-91, -8)
 collision_layer = 513
 collision_mask = 513
@@ -320,7 +318,6 @@ texture = ExtResource("15_qjpgc")
 offset = Vector2(0, -24.04)
 
 [node name="Calender" type="StaticBody2D" parent="." unique_id=2121230894]
-visible = false
 position = Vector2(-48, -18)
 collision_layer = 513
 collision_mask = 513
@@ -338,7 +335,6 @@ position = Vector2(-0.025001526, 6.906375)
 shape = SubResource("RectangleShape2D_0idnp")
 
 [node name="Vase" type="StaticBody2D" parent="." unique_id=382514073]
-visible = false
 position = Vector2(74, 92)
 collision_layer = 513
 collision_mask = 513
@@ -356,7 +352,6 @@ position = Vector2(-0.025, 3.274)
 shape = SubResource("RectangleShape2D_qjpgc")
 
 [node name="Grandfather clock" type="StaticBody2D" parent="." unique_id=1449884200]
-visible = false
 position = Vector2(-73, 0)
 collision_layer = 513
 collision_mask = 513
@@ -374,7 +369,6 @@ position = Vector2(-0.025, 3.274)
 shape = SubResource("RectangleShape2D_1nw81")
 
 [node name="covered waredrope" type="StaticBody2D" parent="." unique_id=1875254263]
-visible = false
 position = Vector2(41, 11)
 collision_layer = 513
 collision_mask = 513
@@ -392,7 +386,6 @@ position = Vector2(-3.5, 0.5)
 shape = SubResource("RectangleShape2D_48xgy")
 
 [node name="Mirror" type="StaticBody2D" parent="." unique_id=421333693]
-visible = false
 position = Vector2(163, 60)
 collision_layer = 513
 collision_mask = 513
@@ -410,7 +403,6 @@ position = Vector2(-0.025, 3.274)
 shape = SubResource("RectangleShape2D_25agv")
 
 [node name="Plant" type="StaticBody2D" parent="." unique_id=1188043025]
-visible = false
 position = Vector2(134, 39)
 collision_layer = 513
 collision_mask = 513
@@ -428,7 +420,6 @@ position = Vector2(-0.025, 3.274)
 shape = SubResource("RectangleShape2D_gu8h6")
 
 [node name="Walllight" type="StaticBody2D" parent="." unique_id=765765468]
-visible = false
 position = Vector2(120, -10)
 collision_layer = 513
 collision_mask = 513
@@ -446,8 +437,7 @@ position = Vector2(-0.025, 3.274)
 shape = SubResource("RectangleShape2D_iw667")
 
 [node name="Bathutb" type="StaticBody2D" parent="." unique_id=666146721]
-visible = false
-position = Vector2(-59, 19)
+position = Vector2(-18, 57)
 collision_layer = 513
 collision_mask = 513
 script = ExtResource("11_rpt44")
