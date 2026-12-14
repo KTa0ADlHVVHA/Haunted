@@ -14,9 +14,7 @@ func _ready() -> void:
 func _get_slot_path(slot: int) -> String:
 	return SAVE_DIR + "slot_%d.json" % slot
 
-# ------------------------------------------------------------
 # SAVE
-# ------------------------------------------------------------
 
 func save_game(slot: int, data: Dictionary) -> bool:
 	current_slot = slot
@@ -45,9 +43,7 @@ func save_game(slot: int, data: Dictionary) -> bool:
 	file.close()
 	return true
 
-# ------------------------------------------------------------
 # READ SLOT (DO NOT LOAD)
-# ------------------------------------------------------------
 
 func get_slot_data(slot: int) -> Dictionary:
 	var path: String = _get_slot_path(slot)
@@ -67,9 +63,7 @@ func get_slot_data(slot: int) -> Dictionary:
 		return {}
 	return parsed
 
-# ------------------------------------------------------------
 # LOAD
-# ------------------------------------------------------------
 
 func load_game(slot: int) -> bool:
 	var data: Dictionary = get_slot_data(slot)
@@ -125,9 +119,7 @@ func load_game(slot: int) -> bool:
 
 	return true
 
-# ------------------------------------------------------------
 # PENDING LOAD (USED BY Character.gd)
-# ------------------------------------------------------------
 
 func has_pending_load() -> bool:
 	return is_loading and not pending_load_data.is_empty()
@@ -138,9 +130,7 @@ func consume_pending_load() -> Dictionary:
 	is_loading = false
 	return data
 
-# ------------------------------------------------------------
 # DELETE / SLOT INFO
-# ------------------------------------------------------------
 
 func delete_slot(slot: int) -> bool:
 	var path: String = _get_slot_path(slot)
@@ -155,9 +145,7 @@ func slot_exists(slot: int) -> bool:
 func get_current_slot() -> int:
 	return current_slot
 
-# ------------------------------------------------------------
 # VECTOR2 SERIALIZATION
-# ------------------------------------------------------------
 
 func serialize_vector2(value: Vector2) -> Dictionary:
 	return {"x": value.x, "y": value.y}
