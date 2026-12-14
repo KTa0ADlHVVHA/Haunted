@@ -41,4 +41,4 @@ Back up existing saves and open this branch in a separate local project copy usi
 - Room transitions, cutscenes, item changes and chase success/failure.
 - Save, load and delete a disposable save slot; check restored positions and story flags.
 
-This is a maintenance pass, not a feature update. Formatting changes were checked against the original non-comment code lines. The three flashlight implementations were compared before extraction. No Godot runtime playtest was performed.
+This is a maintenance pass, not a feature update. Existing function names, exported settings, dialogue resources and scene references were retained. The item script shares its visibility and collision helpers; GameState shares room-root lookup; the dialogue balloon shares hide-mode logic and scene-path lookup. Formatting-only changes were compared against the original code. Logic changes were reviewed against the old implementations but have not been tested in Godot. No runtime playtest was performed.
