@@ -132,14 +132,12 @@ func _ready() -> void:
 
 	progress.hide()
 
-	# SAVE NORMAL TYPEWRITER SPEED
-
+	# Save normal typewriter speed
 	normal_seconds_per_step = (dialogue_label.seconds_per_step)
 
 	normal_seconds_per_pause_step = (dialogue_label.seconds_per_pause_step)
 
-	# DIALOGUE MANAGER SIGNALS
-
+	# Dialogue manager signals
 	var dm := Engine.get_singleton("DialogueManager")
 
 	if dm != null:
@@ -149,21 +147,18 @@ func _ready() -> void:
 		if dm.has_signal("action"):
 			dm.action.connect(_on_dialogue_action)
 
-	# RESPONSES
-
+	# Responses
 	if responses_menu.next_action.is_empty():
 		responses_menu.next_action = (next_action)
 
-	# MUTATION TIMER
-
+	# Mutation timer
 	mutation_cooldown.one_shot = true
 
 	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 
 	add_child(mutation_cooldown)
 
-	# AUTO START
-
+	# Auto start
 	if auto_start:
 		start()
 
@@ -216,8 +211,7 @@ func _input(
 	if manual_hide_active:
 		return
 
-	# RESPONSES
-
+	# Responses
 	# Don't let X / Z automatically select dialogue choices.
 	if not dialogue_line.responses.is_empty():
 		return
@@ -396,8 +390,7 @@ func apply_dialogue_line(
 
 	dialogue_label.dialogue_line.text = (final_text.strip_edges())
 
-	# RESPONSES
-
+	# Responses
 	responses_menu.hide()
 
 	responses_menu.responses = (line.responses)
@@ -442,8 +435,7 @@ func apply_dialogue_line(
 
 		return
 
-	# RESPONSES
-
+	# Responses
 	if not line.responses.is_empty():
 		balloon.focus_mode = (Control.FOCUS_NONE)
 
@@ -635,74 +627,34 @@ func _set_screen_only_mode(
 
 # CUSTOM: Haunted-specific function.
 func _sync_dialogue_visibility() -> void:
-	# SCREEN-ONLY MODE
+	if screen_only_locked or manual_hide_active:
+		if screen_only_locked:
+			balloon.hide()
 
-	if screen_only_locked:
-		balloon.hide()
-
+		# Both hide modes suppress the dialogue controls.
 		dialogue_label.hide()
-
 		character_label.hide()
-
 		portrait_sprite.hide()
-
 		vbox_container.hide()
-
 		responses_menu.hide()
-
 		progress.hide()
-
 		$TextureRect.hide()
-
 		$TextureRect2.hide()
-
 		$Control.hide()
 
-		paint_node.hide()
-
-		screen_sprite.show()
-
+		if screen_only_locked:
+			paint_node.hide()
+			screen_sprite.show()
 		return
-
-	# MANUALLY HIDDEN
-
-	if manual_hide_active:
-		dialogue_label.hide()
-
-		character_label.hide()
-
-		portrait_sprite.hide()
-
-		vbox_container.hide()
-
-		responses_menu.hide()
-
-		progress.hide()
-
-		$TextureRect.hide()
-
-		$TextureRect2.hide()
-
-		$Control.hide()
-
-		return
-
-	# NORMAL DIALOGUE
 
 	balloon.show()
-
 	vbox_container.show()
-
 	dialogue_label.show()
-
 	$TextureRect.show()
-
 	$TextureRect2.show()
-
 	$Control.show()
 
-	character_label.visible = (dialogue_line != null and not dialogue_line.character.is_empty())
-
+	character_label.visible = dialogue_line != null and not dialogue_line.character.is_empty()
 	portrait_sprite.visible = (
 		portrait_sprite.texture != null
 		and dialogue_line != null
@@ -710,10 +662,10 @@ func _sync_dialogue_visibility() -> void:
 	)
 
 	if dialogue_line != null:
-		responses_menu.visible = (not dialogue_label.is_typing and not dialogue_line.responses.is_empty())
-
+		responses_menu.visible = not dialogue_label.is_typing and not dialogue_line.responses.is_empty()
 	else:
 		responses_menu.hide()
+
 
 # CUSTOM: Haunted-specific function.
 func _extract_emotion(
