@@ -33,7 +33,6 @@ const BRUSH_ICON_LARGE := preload("res://Art/Extras/Laptop Pen Large.png")
 
 const STAMP_SPACING := 1.5
 
-
 func _ready():
 	image = Image.create(
 		int(canvas.size.x),
@@ -47,7 +46,6 @@ func _ready():
 	canvas.texture = texture
 
 	update_brush_icon()
-
 
 # ─── INPUT ───────────────────────────────
 
@@ -64,7 +62,6 @@ func _gui_input(event):
 		last_pos = event.position
 		texture.update(image)
 
-
 # ─── DRAWING ─────────────────────────────
 
 func draw_brush_line(from: Vector2, to: Vector2):
@@ -76,7 +73,6 @@ func draw_brush_line(from: Vector2, to: Vector2):
 	for i in range(steps + 1):
 		var t := float(i) / float(steps)
 		draw_brush(from.lerp(to, t))
-
 
 func draw_brush(pos: Vector2):
 	var center := Vector2i(pos)
@@ -90,7 +86,6 @@ func draw_brush(pos: Vector2):
 			if p.x >= 0 and p.y >= 0 and p.x < image.get_width() and p.y < image.get_height():
 				image.set_pixel(p.x, p.y, brush_color)
 
-
 # ─── COLORS ──────────────────────────────
 
 func _set_brush_color(color: Color):
@@ -98,7 +93,6 @@ func _set_brush_color(color: Color):
 	needs_restore = false
 	brush_color = color
 	last_brush_color = color
-
 
 func _on_color_pressed() -> void:
 	_set_brush_color(Color.html("#FFE0DC"))
@@ -123,7 +117,6 @@ func _on_color_5_pressed() -> void:
 	needs_restore = true
 	brush_color = Color.html("#220770")
 
-
 # ─── BRUSH SIZE BUTTON ───────────────────
 
 func _on_brush_size_pressed() -> void:
@@ -142,7 +135,6 @@ func _on_brush_size_pressed() -> void:
 	# SECOND+ click → normal cycling
 	cycle_brush_size()
 
-
 func cycle_brush_size():
 	brush_size_index += 1
 	if brush_size_index >= BRUSH_SIZES.size():
@@ -154,7 +146,6 @@ func cycle_brush_size():
 	last_brush_size_index = brush_size_index
 
 	update_brush_icon()
-
 
 func update_brush_icon():
 	match brush_size:
