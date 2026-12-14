@@ -55,20 +55,11 @@ func _ready() -> void:
 
 	# MAIN BUTTONS
 
-	save_btn.pressed.connect(
-		func():
-			on_action_selected("save")
-	)
+	save_btn.pressed.connect(func(): on_action_selected("save"))
 
-	load_btn.pressed.connect(
-		func():
-			on_action_selected("load")
-	)
+	load_btn.pressed.connect(func(): on_action_selected("load"))
 
-	delete_btn.pressed.connect(
-		func():
-			on_action_selected("delete")
-	)
+	delete_btn.pressed.connect(func(): on_action_selected("delete"))
 
 	# SLOT BUTTONS
 
@@ -255,48 +246,24 @@ func update_slots() -> void:
 		# EMPTY
 
 		if data.is_empty():
-			btn.text = (
-				"Slot %d — Empty"
-				% slot
-			)
+			btn.text = ("Slot %d — Empty" % slot)
 
 			continue
 
 		# SAVED
 
-		var timestamp: String = str(
-			data.get(
-				"timestamp",
-				""
-			)
-		)
+		var timestamp: String = str(data.get("timestamp", ""))
 
-		var playtime := int(
-			data.get(
-				"playtime",
-				0
-			)
-		)
+		var playtime := int(data.get("playtime", 0))
 
 		var time_text := "Unknown time"
 
 		if not timestamp.is_empty():
-			time_text = format_human_timestamp(
-				timestamp
-			)
+			time_text = format_human_timestamp(timestamp)
 
-		var playtime_text := format_playtime(
-			playtime
-		)
+		var playtime_text := format_playtime(playtime)
 
-		btn.text = (
-			"Slot %d — Saved\n%s\nPlaytime: %s"
-			% [
-				slot,
-				time_text,
-				playtime_text
-			]
-		)
+		btn.text = ("Slot %d — Saved\n%s\nPlaytime: %s" % [ slot, time_text, playtime_text ])
 
 # ACTION SELECTION
 
@@ -346,15 +313,11 @@ func give_dialog_confirm_shortcut(
 
 	# Add Z / whatever is assigned to "interact".
 	for input_event in InputMap.action_get_events("interact"):
-		shortcut_events.append(
-			input_event.duplicate()
-		)
+		shortcut_events.append(input_event.duplicate())
 
 	# Add Enter / whatever is assigned to ui_accept.
 	for input_event in InputMap.action_get_events("ui_accept"):
-		shortcut_events.append(
-			input_event.duplicate()
-		)
+		shortcut_events.append(input_event.duplicate())
 
 	shortcut.events = shortcut_events
 
@@ -370,26 +333,17 @@ func confirm_save() -> void:
 
 	var dlg := ConfirmationDialog.new()
 
-	dlg.dialog_text = (
-		"Do you want to save to Slot %d?"
-		% slot_to_save
-	)
+	dlg.dialog_text = ("Do you want to save to Slot %d?" % slot_to_save)
 
 	dlg.confirmed.connect(
 		func():
-			_on_save_confirmed(
-				slot_to_save
-			)
+			_on_save_confirmed(slot_to_save)
 
 			if is_instance_valid(dlg):
 				dlg.queue_free()
 	)
 
-	dlg.canceled.connect(
-		func():
-			if is_instance_valid(dlg):
-				dlg.queue_free()
-	)
+	dlg.canceled.connect(func(): if is_instance_valid(dlg): dlg.queue_free())
 
 	add_child(dlg)
 
@@ -411,35 +365,23 @@ func confirm_load() -> void:
 	var slot_to_load := selected_slot
 
 	if not SaveManager.slot_exists(slot_to_load):
-		push_warning(
-			"Slot %d is empty."
-			% slot_to_load
-		)
+		push_warning("Slot %d is empty." % slot_to_load)
 
 		return
 
 	var dlg := ConfirmationDialog.new()
 
-	dlg.dialog_text = (
-		"Do you want to load Slot %d?\n"
-		+ "Unsaved progress will be lost!"
-	) % slot_to_load
+	dlg.dialog_text = ("Do you want to load Slot %d?\n" + "Unsaved progress will be lost!") % slot_to_load
 
 	dlg.confirmed.connect(
 		func():
-			_on_load_confirmed(
-				slot_to_load
-			)
+			_on_load_confirmed(slot_to_load)
 
 			if is_instance_valid(dlg):
 				dlg.queue_free()
 	)
 
-	dlg.canceled.connect(
-		func():
-			if is_instance_valid(dlg):
-				dlg.queue_free()
-	)
+	dlg.canceled.connect(func(): if is_instance_valid(dlg): dlg.queue_free())
 
 	add_child(dlg)
 
@@ -452,10 +394,7 @@ func _on_load_confirmed(slot: int) -> void:
 	var success := SaveManager.load_game(slot)
 
 	if not success:
-		push_warning(
-			"Could not load Slot %d."
-			% slot
-		)
+		push_warning("Could not load Slot %d." % slot)
 
 		return
 
@@ -467,35 +406,23 @@ func confirm_delete() -> void:
 	var slot_to_delete := selected_slot
 
 	if not SaveManager.slot_exists(slot_to_delete):
-		push_warning(
-			"Slot %d is already empty."
-			% slot_to_delete
-		)
+		push_warning("Slot %d is already empty." % slot_to_delete)
 
 		return
 
 	var dlg := ConfirmationDialog.new()
 
-	dlg.dialog_text = (
-		"Do you want to delete Slot %d?\n"
-		+ "This cannot be undone!"
-	) % slot_to_delete
+	dlg.dialog_text = ("Do you want to delete Slot %d?\n" + "This cannot be undone!") % slot_to_delete
 
 	dlg.confirmed.connect(
 		func():
-			_on_delete_confirmed(
-				slot_to_delete
-			)
+			_on_delete_confirmed(slot_to_delete)
 
 			if is_instance_valid(dlg):
 				dlg.queue_free()
 	)
 
-	dlg.canceled.connect(
-		func():
-			if is_instance_valid(dlg):
-				dlg.queue_free()
-	)
+	dlg.canceled.connect(func(): if is_instance_valid(dlg): dlg.queue_free())
 
 	add_child(dlg)
 
@@ -533,17 +460,11 @@ func close_menu() -> void:
 # PLAYTIME
 
 func format_playtime(seconds: int) -> String:
-	var hours := int(
-		seconds / 3600
-	)
+	var hours := int(seconds / 3600)
 
-	var minutes := int(
-		(seconds % 3600) / 60
-	)
+	var minutes := int((seconds % 3600) / 60)
 
-	var remaining_seconds := int(
-		seconds % 60
-	)
+	var remaining_seconds := int(seconds % 60)
 
 	return "%02d:%02d:%02d" % [
 		hours,
@@ -571,29 +492,17 @@ func format_human_timestamp(
 	if time_parts.size() < 2:
 		return timestamp_str
 
-	var year := int(
-		date_parts[0]
-	)
+	var year := int(date_parts[0])
 
-	var month := int(
-		date_parts[1]
-	)
+	var month := int(date_parts[1])
 
-	var day := int(
-		date_parts[2]
-	)
+	var day := int(date_parts[2])
 
-	var hour := int(
-		time_parts[0]
-	)
+	var hour := int(time_parts[0])
 
-	var minute := int(
-		time_parts[1]
-	)
+	var minute := int(time_parts[1])
 
-	var now := Time.get_datetime_dict_from_system(
-		true
-	)
+	var now := Time.get_datetime_dict_from_system(true)
 
 	var saved_unix := Time.get_unix_time_from_datetime_dict(
 		{
@@ -606,17 +515,11 @@ func format_human_timestamp(
 		}
 	)
 
-	var now_unix := Time.get_unix_time_from_datetime_dict(
-		now
-	)
+	var now_unix := Time.get_unix_time_from_datetime_dict(now)
 
-	var difference := int(
-		now_unix - saved_unix
-	)
+	var difference := int(now_unix - saved_unix)
 
-	var delta_days := int(
-		difference / 86400
-	)
+	var delta_days := int(difference / 86400)
 
 	if delta_days <= 0:
 		return "Today %02d:%02d" % [
