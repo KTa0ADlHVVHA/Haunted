@@ -92,7 +92,8 @@ func get_choice_count(choice_name: String) -> int:
 
 
 func increment_choice(choice_name: String) -> void:
-	set_choice_count(choice_name, get_choice_count(choice_name) + 1)
+	choice_counts[choice_name] = get_choice_count(choice_name) + 1
+	_save_interaction_state()
 
 
 func set_choice_count(choice_name: String, value: int) -> void:
