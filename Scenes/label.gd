@@ -1,8 +1,6 @@
 extends Label
 
-
 @export var top_margin: float = 20.0
-
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -11,11 +9,8 @@ func _ready() -> void:
 	# Makes sure it draws above the game.
 	z_index = 100
 
-
 func _process(_delta: float) -> void:
-
 	if GameState.hide_chase_active:
-
 		visible = true
 
 		var seconds_left: int = int(
@@ -27,12 +22,9 @@ func _process(_delta: float) -> void:
 		_position_timer()
 
 	else:
-
 		visible = false
 
-
 func _position_timer() -> void:
-
 	var viewport_size: Vector2 = (
 		get_viewport_rect().size
 	)
