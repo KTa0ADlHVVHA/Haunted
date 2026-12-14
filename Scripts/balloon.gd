@@ -95,9 +95,7 @@ var dialogue_line: DialogueLine:
 		_restore_typing_speed()
 
 		if value != null:
-			apply_dialogue_line(
-				line_revision
-			)
+			apply_dialogue_line(line_revision)
 
 		else:
 			is_waiting_for_input = false
@@ -109,9 +107,7 @@ var dialogue_line: DialogueLine:
 			hide_disabled = false
 
 			if screen_only_locked:
-				_set_screen_only_mode(
-					false
-				)
+				_set_screen_only_mode(false)
 
 			screen_only_locked = false
 
@@ -123,8 +119,6 @@ var dialogue_line: DialogueLine:
 
 	get:
 		return dialogue_line
-
-# READY
 
 # CUSTOM: Differs from the example balloon.
 func _ready() -> void:
@@ -140,60 +134,38 @@ func _ready() -> void:
 
 	# SAVE NORMAL TYPEWRITER SPEED
 
-	normal_seconds_per_step = (
-		dialogue_label.seconds_per_step
-	)
+	normal_seconds_per_step = (dialogue_label.seconds_per_step)
 
-	normal_seconds_per_pause_step = (
-		dialogue_label.seconds_per_pause_step
-	)
+	normal_seconds_per_pause_step = (dialogue_label.seconds_per_pause_step)
 
 	# DIALOGUE MANAGER SIGNALS
 
-	var dm := Engine.get_singleton(
-		"DialogueManager"
-	)
+	var dm := Engine.get_singleton("DialogueManager")
 
 	if dm != null:
-		if dm.has_signal(
-			"mutated"
-		):
-			dm.mutated.connect(
-				_on_mutated
-			)
+		if dm.has_signal("mutated"):
+			dm.mutated.connect(_on_mutated)
 
-		if dm.has_signal(
-			"action"
-		):
-			dm.action.connect(
-				_on_dialogue_action
-			)
+		if dm.has_signal("action"):
+			dm.action.connect(_on_dialogue_action)
 
 	# RESPONSES
 
 	if responses_menu.next_action.is_empty():
-		responses_menu.next_action = (
-			next_action
-		)
+		responses_menu.next_action = (next_action)
 
 	# MUTATION TIMER
 
 	mutation_cooldown.one_shot = true
 
-	mutation_cooldown.timeout.connect(
-		_on_mutation_cooldown_timeout
-	)
+	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 
-	add_child(
-		mutation_cooldown
-	)
+	add_child(mutation_cooldown)
 
 	# AUTO START
 
 	if auto_start:
 		start()
-
-# PROCESS
 
 # CUSTOM: Differs from the example balloon.
 func _process(
@@ -201,9 +173,7 @@ func _process(
 ) -> void:
 	_update_fast_forward()
 
-	if not is_instance_valid(
-		dialogue_line
-	):
+	if not is_instance_valid(dialogue_line):
 		progress.hide()
 
 		return
@@ -217,8 +187,6 @@ func _process(
 		and not screen_only_locked
 	)
 
-# INPUT
-
 # CUSTOM: Haunted-specific function.
 func _input(
 	event: InputEvent
@@ -227,17 +195,12 @@ func _input(
 		return
 
 	# Don't process keyboard echo events.
-	if (
-		event is InputEventKey
-		and event.echo
-	):
+	if (event is InputEventKey and event.echo):
 		return
 
 	# HIDE / SHOW
 
-	if event.is_action_pressed(
-		"hide"
-	):
+	if event.is_action_pressed("hide"):
 		if screen_only_locked:
 			return
 
@@ -263,21 +226,13 @@ func _input(
 
 	if is_waiting_for_input:
 		if (
-			event.is_action_pressed(
-				next_action
-			)
-			or event.is_action_pressed(
-				&"ui_accept"
-			)
-			or event.is_action_pressed(
-				FAST_FORWARD_ACTION
-			)
+			event.is_action_pressed(next_action)
+			or event.is_action_pressed(&"ui_accept")
+			or event.is_action_pressed(FAST_FORWARD_ACTION)
 		):
 			_request_advance()
 
 			get_viewport().set_input_as_handled()
-
-# OLD GUI INPUT CONNECTION
 
 # CUSTOM: Differs from the example balloon.
 func _on_balloon_gui_input(
@@ -291,31 +246,20 @@ func _on_balloon_gui_input(
 	# connection from breaking.
 	pass
 
-# TRANSLATION
-
 # CUSTOM: Differs from the example balloon.
 func _notification(
 	what: int
 ) -> void:
-	if (
-		what == NOTIFICATION_TRANSLATION_CHANGED
-		and _locale
-		!= TranslationServer.get_locale()
-	):
+	if (what == NOTIFICATION_TRANSLATION_CHANGED and _locale != TranslationServer.get_locale()):
 		_locale = TranslationServer.get_locale()
 
 		if dialogue_line == null:
 			return
 
-		var ratio: float = (
-			dialogue_label.visible_ratio
-		)
+		var ratio: float = (dialogue_label.visible_ratio)
 
 		var new_line: DialogueLine = await (
-			dialogue_resource.get_next_dialogue_line(
-				dialogue_line.id,
-				temporary_game_states
-			)
+			dialogue_resource.get_next_dialogue_line(dialogue_line.id, temporary_game_states)
 		)
 
 		dialogue_line = new_line
@@ -323,18 +267,13 @@ func _notification(
 		if ratio < 1.0:
 			dialogue_label.skip_typing()
 
-# START DIALOGUE
-
 # CUSTOM: Differs from the example balloon.
 func start(
 	with_dialogue_resource: DialogueResource = null,
 	title: String = "",
 	extra_game_states: Array = []
 ) -> void:
-	temporary_game_states = (
-		[self]
-		+ extra_game_states
-	)
+	temporary_game_states = ([self] + extra_game_states)
 
 	is_waiting_for_input = false
 
@@ -343,32 +282,23 @@ func start(
 	pending_scene_path = ""
 
 	if with_dialogue_resource != null:
-		dialogue_resource = (
-			with_dialogue_resource
-		)
+		dialogue_resource = (with_dialogue_resource)
 
 	if not title.is_empty():
 		start_from_title = title
 
 	if dialogue_resource == null:
-		push_warning(
-			"Dialogue balloon has no DialogueResource."
-		)
+		push_warning("Dialogue balloon has no DialogueResource.")
 
 		return
 
 	var first_line: DialogueLine = await (
-		dialogue_resource.get_next_dialogue_line(
-			start_from_title,
-			temporary_game_states
-		)
+		dialogue_resource.get_next_dialogue_line(start_from_title, temporary_game_states)
 	)
 
 	dialogue_line = first_line
 
 	show()
-
-# APPLY DIALOGUE LINE
 
 # CUSTOM: Differs from the example balloon.
 func apply_dialogue_line(
@@ -377,9 +307,7 @@ func apply_dialogue_line(
 	if dialogue_line == null:
 		return
 
-	var line: DialogueLine = (
-		dialogue_line
-	)
+	var line: DialogueLine = (dialogue_line)
 
 	# RESET CURRENT LINE STATE
 
@@ -393,120 +321,62 @@ func apply_dialogue_line(
 
 	pending_scene_path = ""
 
-	balloon.focus_mode = (
-		Control.FOCUS_ALL
-	)
+	balloon.focus_mode = (Control.FOCUS_ALL)
 
 	balloon.grab_focus()
 
 	# PARSE LINE
 
-	var text_with_tags: String = (
-		line.text
-	)
+	var text_with_tags: String = (line.text)
 
-	var parsed: Dictionary = (
-		_extract_emotion(
-			text_with_tags
-		)
-	)
+	var parsed: Dictionary = (_extract_emotion(text_with_tags))
 
-	hide_disabled = bool(
-		parsed.get(
-			"hide_disabled",
-			false
-		)
-	)
+	hide_disabled = bool(parsed.get("hide_disabled", false))
 
 	# SCREEN ONLY
 
-	var wants_screen_only: bool = bool(
-		parsed.get(
-			"hide",
-			false
-		)
-	)
+	var wants_screen_only: bool = bool(parsed.get("hide", false))
 
 	if wants_screen_only:
-		_set_screen_only_mode(
-			true
-		)
+		_set_screen_only_mode(true)
 
 	elif screen_only_locked:
-		_set_screen_only_mode(
-			false
-		)
+		_set_screen_only_mode(false)
 
 	# TEXT AFTER EMOTION PARSING
 
-	var parsed_text: String = str(
-		parsed.get(
-			"text",
-			""
-		)
-	)
+	var parsed_text: String = str(parsed.get("text", ""))
 
 	# PAINT
 
 	if "[show paint]" in parsed_text:
 		paint_node.show()
 
-		parsed_text = parsed_text.replace(
-			"[show paint]",
-			""
-		)
+		parsed_text = parsed_text.replace("[show paint]", "")
 
 	# CHARACTER NAME
 
-	character_label.text = tr(
-		line.character,
-		"dialogue"
-	)
+	character_label.text = tr(line.character, "dialogue")
 
 	# PORTRAIT
 
-	_update_portrait(
-		line.character,
-		str(
-			parsed.get(
-				"emotion",
-				"neutral"
-			)
-		)
-	)
+	_update_portrait(line.character, str(parsed.get("emotion", "neutral")))
 
 	# SCREEN TAG
 
 	var screen_tag_regex := RegEx.new()
 
-	screen_tag_regex.compile(
-		"\\[screen=([^\\]]+)\\]"
-	)
+	screen_tag_regex.compile("\\[screen=([^\\]]+)\\]")
 
-	for match_result in screen_tag_regex.search_all(
-		parsed_text
-	):
-		_set_screen_sprite(
-			match_result.get_string(
-				1
-			)
-		)
+	for match_result in screen_tag_regex.search_all(parsed_text):
+		_set_screen_sprite(match_result.get_string(1))
 
 	# Remove [screen=...] from dialogue text.
-	parsed_text = screen_tag_regex.sub(
-		parsed_text,
-		"",
-		true
-	)
+	parsed_text = screen_tag_regex.sub(parsed_text, "", true)
 
 	# SYSTEM TIME
 
-	var final_text: String = (
-		parsed_text.replace(
-			"[time]",
-			get_system_time()
-		)
-	)
+	var final_text: String = (parsed_text.replace("[time]", get_system_time()))
 
 	# SCENE TAG
 
@@ -516,29 +386,21 @@ func apply_dialogue_line(
 	# "(happy)", "(sad)", etc.
 	#
 	# Therefore [scene=...] reaches this function correctly.
-	final_text = _handle_scene_tag(
-		final_text
-	)
+	final_text = _handle_scene_tag(final_text)
 
 	# SET TEXT
 
 	dialogue_label.hide()
 
-	dialogue_label.dialogue_line = (
-		line
-	)
+	dialogue_label.dialogue_line = (line)
 
-	dialogue_label.dialogue_line.text = (
-		final_text.strip_edges()
-	)
+	dialogue_label.dialogue_line.text = (final_text.strip_edges())
 
 	# RESPONSES
 
 	responses_menu.hide()
 
-	responses_menu.responses = (
-		line.responses
-	)
+	responses_menu.responses = (line.responses)
 
 	# VISIBILITY
 
@@ -563,14 +425,8 @@ func apply_dialogue_line(
 
 	# VOICE
 
-	if line.has_tag(
-		"voice"
-	):
-		audio_stream_player.stream = load(
-			line.get_tag_value(
-				"voice"
-			)
-		)
+	if line.has_tag("voice"):
+		audio_stream_player.stream = load(line.get_tag_value("voice"))
 
 		audio_stream_player.play()
 
@@ -582,18 +438,14 @@ func apply_dialogue_line(
 		if dialogue_line != line:
 			return
 
-		await _advance_to(
-			line.next_id
-		)
+		await _advance_to(line.next_id)
 
 		return
 
 	# RESPONSES
 
 	if not line.responses.is_empty():
-		balloon.focus_mode = (
-			Control.FOCUS_NONE
-		)
+		balloon.focus_mode = (Control.FOCUS_NONE)
 
 		responses_menu.show()
 
@@ -607,19 +459,12 @@ func apply_dialogue_line(
 		var wait_time: float
 
 		if line.time == "auto":
-			wait_time = (
-				final_text.length()
-				* 0.02
-			)
+			wait_time = (final_text.length() * 0.02)
 
 		else:
-			wait_time = (
-				line.time.to_float()
-			)
+			wait_time = (line.time.to_float())
 
-		await get_tree().create_timer(
-			wait_time
-		).timeout
+		await get_tree().create_timer(wait_time).timeout
 
 		if my_revision != line_revision:
 			return
@@ -627,9 +472,7 @@ func apply_dialogue_line(
 		if dialogue_line != line:
 			return
 
-		await _advance_to(
-			line.next_id
-		)
+		await _advance_to(line.next_id)
 
 		return
 
@@ -642,12 +485,8 @@ func apply_dialogue_line(
 	_sync_dialogue_visibility()
 
 	# Holding X continues through ordinary lines.
-	if Input.is_action_pressed(
-		FAST_FORWARD_ACTION
-	):
+	if Input.is_action_pressed(FAST_FORWARD_ACTION):
 		_request_advance()
-
-# REQUEST ADVANCE
 
 # CUSTOM: Haunted-specific function.
 func _request_advance() -> void:
@@ -663,11 +502,7 @@ func _request_advance() -> void:
 	if not dialogue_line.responses.is_empty():
 		return
 
-	_advance_to(
-		dialogue_line.next_id
-	)
-
-# ADVANCE
+	_advance_to(dialogue_line.next_id)
 
 # CUSTOM: Haunted-specific function.
 func _advance_to(
@@ -683,29 +518,20 @@ func _advance_to(
 	# SCENE CHANGE
 
 	if not pending_scene_path.is_empty():
-		var scene_path: String = (
-			pending_scene_path
-		)
+		var scene_path: String = (pending_scene_path)
 
 		pending_scene_path = ""
 
-		await _change_scene_safe(
-			scene_path
-		)
+		await _change_scene_safe(scene_path)
 
 		return
 
 	# NORMAL DIALOGUE ADVANCE
 
-	var source_revision: int = (
-		line_revision
-	)
+	var source_revision: int = (line_revision)
 
 	var new_line: DialogueLine = await (
-		dialogue_resource.get_next_dialogue_line(
-			next_id,
-			temporary_game_states
-		)
+		dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 	)
 
 	if source_revision != line_revision:
@@ -715,17 +541,11 @@ func _advance_to(
 
 	dialogue_line = new_line
 
-# RESPONSE SELECTED
-
 # CUSTOM: Differs from the example balloon.
 func _on_responses_menu_response_selected(
 	response: DialogueResponse
 ) -> void:
-	await _advance_to(
-		response.next_id
-	)
-
-# FAST FORWARD
+	await _advance_to(response.next_id)
 
 # CUSTOM: Haunted-specific function.
 func _update_fast_forward() -> void:
@@ -734,20 +554,12 @@ func _update_fast_forward() -> void:
 
 	if (
 		dialogue_label.is_typing
-		and Input.is_action_pressed(
-			FAST_FORWARD_ACTION
-		)
+		and Input.is_action_pressed(FAST_FORWARD_ACTION)
 		and not manual_hide_active
 	):
-		dialogue_label.seconds_per_step = (
-			normal_seconds_per_step
-			/ FAST_FORWARD_MULTIPLIER
-		)
+		dialogue_label.seconds_per_step = (normal_seconds_per_step / FAST_FORWARD_MULTIPLIER)
 
-		dialogue_label.seconds_per_pause_step = (
-			normal_seconds_per_pause_step
-			/ FAST_FORWARD_MULTIPLIER
-		)
+		dialogue_label.seconds_per_pause_step = (normal_seconds_per_pause_step / FAST_FORWARD_MULTIPLIER)
 
 	else:
 		_restore_typing_speed()
@@ -757,15 +569,9 @@ func _restore_typing_speed() -> void:
 	if dialogue_label == null:
 		return
 
-	dialogue_label.seconds_per_step = (
-		normal_seconds_per_step
-	)
+	dialogue_label.seconds_per_step = (normal_seconds_per_step)
 
-	dialogue_label.seconds_per_pause_step = (
-		normal_seconds_per_pause_step
-	)
-
-# ACTIONS
+	dialogue_label.seconds_per_pause_step = (normal_seconds_per_pause_step)
 
 # CUSTOM: Haunted-specific function.
 func _on_dialogue_action(
@@ -777,11 +583,7 @@ func _on_dialogue_action(
 
 		await get_tree().process_frame
 
-		get_tree().change_scene_to_file(
-			"res://paint.tscn"
-		)
-
-# MUTATIONS
+		get_tree().change_scene_to_file("res://paint.tscn")
 
 # CUSTOM: Differs from the example balloon.
 func _on_mutated(
@@ -790,26 +592,17 @@ func _on_mutated(
 	var is_inline: bool = false
 
 	if _mutation is Dictionary:
-		is_inline = bool(
-			_mutation.get(
-				"is_inline",
-				false
-			)
-		)
+		is_inline = bool(_mutation.get("is_inline", false))
 
 	else:
-		is_inline = bool(
-			_mutation.is_inline
-		)
+		is_inline = bool(_mutation.is_inline)
 
 	if not is_inline:
 		is_waiting_for_input = false
 
 		will_hide_balloon = true
 
-		mutation_cooldown.start(
-			0.1
-		)
+		mutation_cooldown.start(0.1)
 
 # CUSTOM: Differs from the example balloon.
 func _on_mutation_cooldown_timeout() -> void:
@@ -823,20 +616,14 @@ func _on_mutation_cooldown_timeout() -> void:
 
 	_sync_dialogue_visibility()
 
-# MANUAL HIDE
-
 # CUSTOM: Haunted-specific function.
 func _toggle_manual_hide() -> void:
-	manual_hide_active = (
-		not manual_hide_active
-	)
+	manual_hide_active = (not manual_hide_active)
 
 	_sync_dialogue_visibility()
 
 	if not manual_hide_active:
 		balloon.grab_focus()
-
-# SCREEN-ONLY MODE
 
 # CUSTOM: Haunted-specific function.
 func _set_screen_only_mode(
@@ -845,8 +632,6 @@ func _set_screen_only_mode(
 	screen_only_locked = enabled
 
 	_sync_dialogue_visibility()
-
-# SYNC VISIBILITY
 
 # CUSTOM: Haunted-specific function.
 func _sync_dialogue_visibility() -> void:
@@ -916,10 +701,7 @@ func _sync_dialogue_visibility() -> void:
 
 	$Control.show()
 
-	character_label.visible = (
-		dialogue_line != null
-		and not dialogue_line.character.is_empty()
-	)
+	character_label.visible = (dialogue_line != null and not dialogue_line.character.is_empty())
 
 	portrait_sprite.visible = (
 		portrait_sprite.texture != null
@@ -928,15 +710,10 @@ func _sync_dialogue_visibility() -> void:
 	)
 
 	if dialogue_line != null:
-		responses_menu.visible = (
-			not dialogue_label.is_typing
-			and not dialogue_line.responses.is_empty()
-		)
+		responses_menu.visible = (not dialogue_label.is_typing and not dialogue_line.responses.is_empty())
 
 	else:
 		responses_menu.hide()
-
-# EMOTION / SPECIAL TAG PARSING
 
 # CUSTOM: Haunted-specific function.
 func _extract_emotion(
@@ -955,47 +732,23 @@ func _extract_emotion(
 	if "(hide)" in clean_text:
 		hide_screen_only = true
 
-		clean_text = clean_text.replace(
-			"(hide)",
-			""
-		)
+		clean_text = clean_text.replace("(hide)", "")
 
 	# NOHIDE
 
 	if "(nohide)" in clean_text:
 		disable_hide = true
 
-		clean_text = clean_text.replace(
-			"(nohide)",
-			""
-		)
+		clean_text = clean_text.replace("(nohide)", "")
 
 	# EMOTION
 
-	var open_index: int = (
-		clean_text.rfind(
-			"("
-		)
-	)
+	var open_index: int = (clean_text.rfind("("))
 
-	var close_index: int = (
-		clean_text.find(
-			")",
-			open_index
-		)
-	)
+	var close_index: int = (clean_text.find(")", open_index))
 
-	if (
-		open_index != -1
-		and close_index != -1
-		and close_index > open_index
-	):
-		emotion = (
-			clean_text.substr(
-				open_index + 1,
-				close_index - open_index - 1
-			).strip_edges()
-		)
+	if (open_index != -1 and close_index != -1 and close_index > open_index):
+		emotion = (clean_text.substr(open_index + 1, close_index - open_index - 1).strip_edges())
 
 		# IMPORTANT FIX
 		#
@@ -1016,23 +769,11 @@ func _extract_emotion(
 		# This version removes ONLY "(happy)" and keeps
 		# everything after it.
 
-		var before_emotion: String = (
-			clean_text.substr(
-				0,
-				open_index
-			)
-		)
+		var before_emotion: String = (clean_text.substr(0, open_index))
 
-		var after_emotion: String = (
-			clean_text.substr(
-				close_index + 1
-			)
-		)
+		var after_emotion: String = (clean_text.substr(close_index + 1))
 
-		clean_text = (
-			before_emotion
-			+ after_emotion
-		).strip_edges()
+		clean_text = (before_emotion + after_emotion).strip_edges()
 
 	return {
 		"text": clean_text,
@@ -1040,8 +781,6 @@ func _extract_emotion(
 		"hide": hide_screen_only,
 		"hide_disabled": disable_hide
 	}
-
-# PORTRAIT
 
 # CUSTOM: Haunted-specific function.
 func _update_portrait(
@@ -1097,62 +836,39 @@ func _update_portrait(
 		push_warning("Missing portrait: " + portrait_path)
 
 	portrait_sprite.visible = portrait_sprite.texture != null
-# SCREEN IMAGE
-
 # CUSTOM: Haunted-specific function.
 func _set_screen_sprite(
 	screen_name: String
 ) -> void:
-	screen_name = (
-		screen_name.strip_edges()
-	)
+	screen_name = (screen_name.strip_edges())
 
-	if (
-		screen_name.is_empty()
-		or screen_name.to_lower() == "none"
-	):
+	if (screen_name.is_empty() or screen_name.to_lower() == "none"):
 		screen_sprite.hide()
 
 		screen_sprite.texture = null
 
 		return
 
-	var path: String = (
-		"res://Art/Screens/%s.png"
-		% screen_name
-	)
+	var path: String = ("res://Art/Screens/%s.png" % screen_name)
 
-	if ResourceLoader.exists(
-		path
-	):
-		screen_sprite.texture = load(
-			path
-		)
+	if ResourceLoader.exists(path):
+		screen_sprite.texture = load(path)
 
 		screen_sprite.show()
 
 	else:
-		push_warning(
-			"Missing screen sprite: "
-			+ path
-		)
+		push_warning("Missing screen sprite: " + path)
 
 		screen_sprite.hide()
 
-# TIME
-
 # CUSTOM: Haunted-specific function.
 func get_system_time() -> String:
-	var now: Dictionary = (
-		Time.get_datetime_dict_from_system()
-	)
+	var now: Dictionary = (Time.get_datetime_dict_from_system())
 
 	return "%02d:%02d" % [
 		now.hour,
 		now.minute
 	]
-
-# SCENE TAG
 
 # CUSTOM: Haunted-specific function.
 func _handle_scene_tag(
@@ -1160,126 +876,42 @@ func _handle_scene_tag(
 ) -> String:
 	var scene_tag_regex := RegEx.new()
 
-	scene_tag_regex.compile(
-		"\\[scene=([^\\]]+)\\]"
-	)
+	scene_tag_regex.compile("\\[scene=([^\\]]+)\\]")
 
-	for match_result in scene_tag_regex.search_all(
-		text
-	):
-		var scene_value: String = (
-			match_result.get_string(
-				1
-			).strip_edges()
-		)
+	for match_result in scene_tag_regex.search_all(text):
+		var scene_value: String = (match_result.get_string(1).strip_edges())
 
-		var resolved_path: String = (
-			_resolve_scene_path(
-				scene_value
-			)
-		)
+		var resolved_path: String = (_resolve_scene_path(scene_value))
 
 		if resolved_path.is_empty():
-			push_warning(
-				"Could not find scene from tag: "
-				+ scene_value
-			)
+			push_warning("Could not find scene from tag: " + scene_value)
 
 		else:
-			print(
-				"Dialogue scene tag found: ",
-				resolved_path
-			)
+			print("Dialogue scene tag found: ", resolved_path)
 
-			pending_scene_path = (
-				resolved_path
-			)
+			pending_scene_path = (resolved_path)
 
-	return scene_tag_regex.sub(
-		text,
-		"",
-		true
-	)
+	return scene_tag_regex.sub(text, "", true)
 
-# RESOLVE SCENE PATH
-
-# CUSTOM: Haunted-specific function.
-func _resolve_scene_path(
-	scene_value: String
-) -> String:
-	var value: String = (
-		scene_value.strip_edges()
-	)
-
+# CUSTOM: Resolve [scene=Outside] or a full res:// path.
+func _resolve_scene_path(scene_value: String) -> String:
+	var value = scene_value.strip_edges()
 	if value.is_empty():
 		return ""
+	if not value.ends_with(".tscn"):
+		value += ".tscn"
 
-	# FULL PATH
-
-	# Example:
-	#
-	# [scene=res://Outside.tscn]
-	if value.begins_with(
-		"res://"
-	):
-		var full_path: String = (
-			value
-		)
-
-		if not full_path.ends_with(
-			".tscn"
-		):
-			full_path += ".tscn"
-
-		if ResourceLoader.exists(
-			full_path
-		):
-			return full_path
-
+	if value.begins_with("res://"):
+		if ResourceLoader.exists(value):
+			return value
 		return ""
 
-	# SHORT NAME
-
-	# Example:
-	#
-	# [scene=Outside]
-
-	var relative_path: String = (
-		value
-	)
-
-	if not relative_path.ends_with(
-		".tscn"
-	):
-		relative_path += ".tscn"
-
-	# PROJECT ROOT
-
-	var root_path: String = (
-		"res://"
-		+ relative_path
-	)
-
-	if ResourceLoader.exists(
-		root_path
-	):
-		return root_path
-
-	# SCENES FOLDER
-
-	var scenes_path: String = (
-		"res://Scenes/"
-		+ relative_path
-	)
-
-	if ResourceLoader.exists(
-		scenes_path
-	):
-		return scenes_path
-
+	for folder in ["res://", "res://Scenes/"]:
+		var path = folder + value
+		if ResourceLoader.exists(path):
+			return path
 	return ""
 
-# SAFE SCENE CHANGE
 
 # CUSTOM: Haunted-specific function.
 func _change_scene_safe(
@@ -1290,22 +922,14 @@ func _change_scene_safe(
 
 		return
 
-	if not ResourceLoader.exists(
-		path
-	):
-		push_warning(
-			"Cannot change scene. Missing scene: "
-			+ path
-		)
+	if not ResourceLoader.exists(path):
+		push_warning("Cannot change scene. Missing scene: " + path)
 
 		transition_in_progress = false
 
 		return
 
-	print(
-		"Changing scene to: ",
-		path
-	)
+	print("Changing scene to: ", path)
 
 	is_waiting_for_input = false
 
@@ -1336,19 +960,10 @@ func _change_scene_safe(
 		return
 	GameState.in_dialogue = false
 
-	var error: Error = (
-		get_tree().change_scene_to_file(
-			path
-		)
-	)
+	var error: Error = (get_tree().change_scene_to_file(path))
 
 	if error != OK:
-		push_error(
-			"Failed to change scene to: "
-			+ path
-			+ " Error: "
-			+ str(error)
-		)
+		push_error("Failed to change scene to: " + path + " Error: " + str(error))
 
 		transition_in_progress = false
 		GameState.room_transition_active = false
