@@ -139,24 +139,29 @@ func open_safe() -> void:
 		safe_opened = true
 		add_item("Stool")
 
-# Find the root scene containing a cutscene or dialogue trigger.
-func get_room_path_for_node(node: Node) -> String:
+# A room is a direct child of the scene tree root.
+func _get_room_root(node: Node) -> Node:
 	if node == null or not node.is_inside_tree():
-		return ""
-	var scene_root: Node = node
-	while scene_root.get_parent() != null and scene_root.get_parent() != get_tree().root:
-		scene_root = scene_root.get_parent()
-	return scene_root.scene_file_path
+		return null
+	while node.get_parent() != null and node.get_parent() != get_tree().root:
+		node = node.get_parent()
+	return node
 
-# Each trigger gets a stable ID unique to its scene and node name/path.
-func get_event_id(node: Node) -> String:
-	var scene_path: String = get_room_path_for_node(node)
-	if scene_path.is_empty():
+
+func get_room_path_for_node(node: Node) -> String:
+	var room = _get_room_root(node)
+	if room == null:
 		return ""
-	var scene_root: Node = node
-	while scene_root.get_parent() != null and scene_root.get_parent() != get_tree().root:
-		scene_root = scene_root.get_parent()
-	return scene_path + ":" + str(scene_root.get_path_to(node))
+	return room.scene_file_path
+
+
+# Keep the same IDs so saved events still match their original nodes.
+func get_event_id(node: Node) -> String:
+	var room = _get_room_root(node)
+	if room == null or room.scene_file_path.is_empty():
+		return ""
+	return room.scene_file_path + ":" + str(room.get_path_to(node))
+
 
 func was_event_seen(event_id: String) -> bool:
 	return not event_id.is_empty() and bool(seen_events.get(event_id, false))
@@ -210,21 +215,11 @@ func start_hide_chase(
 	failure_dialogue_path: String = "",
 	failure_start_node: String = "start"
 ) -> void:
-	# Cancel any previous chase timer.
+	# Changing the ID cancels the previous countdown.
 	_hide_chase_id += 1
-
-	var this_chase_id: int = _hide_chase_id
-
 	hide_chase_active = false
-
 	hide_chase_time_left = seconds
-
-	_run_hide_chase(
-		seconds,
-		failure_dialogue_path,
-		failure_start_node,
-		this_chase_id
-	)
+	_run_hide_chase(seconds, failure_dialogue_path, failure_start_node, _hide_chase_id)
 
 # RUN HIDE CHASE
 
@@ -253,12 +248,8 @@ func _run_hide_chase(
 	while hide_chase_time_left > 0.0:
 		await get_tree().process_frame
 
-		# A newer chase replaced this one.
-		if chase_id != _hide_chase_id:
-			return
-
-		# Player successfully hid.
-		if not hide_chase_active:
+		# Stop if the chase was replaced or Plum hid.
+		if chase_id != _hide_chase_id or not hide_chase_active:
 			return
 
 		# Pause timer while the player is reading dialogue.
@@ -269,12 +260,8 @@ func _run_hide_chase(
 			get_process_delta_time()
 		)
 
-	# TIMER RAN OUT
-
-	if chase_id != _hide_chase_id:
-		return
-
-	if not hide_chase_active:
+	# The timer ran out.
+	if chase_id != _hide_chase_id or not hide_chase_active:
 		return
 
 	hide_chase_active = false
