@@ -8,14 +8,12 @@ var normal_visibility: bool
 var was_chasing: bool = false
 var light_states: Dictionary = {}
 
-
 func _ready() -> void:
 	normal_colour = color
 	normal_visibility = visible
 
 	if GameState.hide_chase_active:
 		blackout()
-
 
 func _process(delta: float) -> void:
 	var chasing = GameState.hide_chase_active
@@ -34,7 +32,6 @@ func _process(delta: float) -> void:
 			clampf(delta * transition_speed, 0.0, 1.0)
 		)
 
-
 func blackout() -> void:
 	was_chasing = true
 	visible = true
@@ -49,7 +46,6 @@ func blackout() -> void:
 	for light in lights:
 		light_states[light] = light.enabled
 		light.enabled = false
-
 
 func restore_lights() -> void:
 	was_chasing = false
